@@ -1,0 +1,2811 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Guia de rotações · MTC</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101419;color:#edf4f5;font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:44px clamp(16px,4vw,52px) 50px}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.055em;line-height:1.05;margin:10px 0 12px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#8adfc6;font-weight:700}.sub,small,footer{color:#b3bfc5}.controls{margin:25px 0 14px}input{width:min(100%,520px);font:inherit;padding:12px 15px;border:1px solid #52606b;border-radius:9px;background:#1a2128;color:white}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}button{font:inherit;font-size:14px;color:#e0e9ec;background:#1d252c;border:1px solid #37444d;border-radius:24px;padding:8px 13px;cursor:pointer}button[aria-pressed=true]{background:#abefda;border-color:#abefda;color:#10241e}section{margin:28px 0}h2{font-size:1.35rem;letter-spacing:-.025em;border-left:4px solid var(--tone);padding-left:10px;margin:0 0 12px}h2 small{font-size:.85rem;margin-left:.4em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:8px;align-items:start}details{background:#1b2229;border:1px solid #33404a;border-radius:10px;overflow:hidden}summary{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:68px;padding:8px 12px 8px 8px;font-weight:650;line-height:1.25;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;color:var(--tone);font-size:20px}details[open] summary:after{content:'−'}details[open]{border-color:var(--tone)}.portrait{position:relative;flex:none;width:50px;height:50px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:#29343f;color:var(--tone);font-size:17px}.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.guide{padding:10px 16px 16px;border-top:1px solid #34404a}.guide small{display:block;margin-bottom:6px}.guide ol{padding-left:1.25em;margin:4px 0 12px}.guide li+li{margin-top:7px}.guide li::marker{color:var(--tone);font-weight:650}a{color:#a6e6d4}footer{border-top:1px solid #364149;padding-top:15px;font-size:.82rem}[hidden]{display:none!important}:focus-visible{outline:2px solid #adf4db;outline-offset:2px}#status{font-size:14px;color:#bcc8ce}noscript{color:#cbd5da}@media(max-width:550px){main{padding-top:25px}.grid{grid-template-columns:1fr}section{margin:22px 0}button{padding:7px 11px}}
+.portrait.bundled::before{content:"";position:absolute;inset:0;background-color:#29343f;background-position:center;background-repeat:no-repeat;background-size:contain}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:740px;margin:22px 0}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 14%,#172028),#182026);border:1px solid var(--tone);border-radius:14px;text-decoration:none;color:#f4f7fa;text-align:center}
+.tile:hover,.tile:focus-visible{background:#33414b;outline:2px solid var(--tone)}
+.tile img{object-fit:contain;max-width:45%;height:auto}.tile strong{font-size:clamp(1rem,2.6vw,1.4rem)}.tile small{font-size:.82rem;color:#d0dadd}
+section[data-class]{display:none}section:target,#todos:target~section[data-class],main.searching section[data-class]:not([hidden]){display:block}
+main:has(section:target) .tiles,main:has(#todos:target) .tiles,main.searching .tiles,main:has(section:target) .all-link,main:has(#todos:target) .all-link,main.searching .all-link{display:none}
+.back{display:none}main:has(section:target) .back,main:has(#todos:target) .back,main.searching .back{display:inline-block}
+.back,.all-link{padding:8px 0;color:#abe7d2}.controls{margin-bottom:5px}section{scroll-margin-top:15px}details summary{background:#1d262f}details[open] summary:after{content:'⌃'}.portrait{width:60px;height:60px}
+@media(max-width:550px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{gap:4px}.tile img{width:48px}}
+</style><link rel="stylesheet" href="./retratos.css"><main id="classes"><header><div class="eyebrow">Marvel Torneio de Campeões</div><h1>Guia de rotações</h1><p class="sub">Escolha uma classe para ver os campeões e suas rotações. E1, E2 e E3 são os ataques especiais.</p></header>
+<div class="controls" hidden><label for="q" hidden>Buscar campeão</label><input id="q" type="search" placeholder="Buscar campeão em português ou inglês…" autocomplete="off"></div>
+<a class="back" href="#classes">← Voltar às classes</a><p id="status" role="status"></p>
+<nav class="tiles" aria-label="Escolha a classe"><a class="tile" href="#mutant" style="--tone:#efc352"><img width="62" height="62" src="data:image/png;base64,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" alt=""><strong>Mutante</strong><small>54 campeões</small></a><a class="tile" href="#cosmic" style="--tone:#53c9ef"><img width="62" height="62" src="data:image/png;base64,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" alt=""><strong>Cósmica</strong><small>61 campeões</small></a><a class="tile" href="#skill" style="--tone:#ff7474"><img width="62" height="62" src="data:image/png;base64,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" alt=""><strong>Habilidade</strong><small>57 campeões</small></a><a class="tile" href="#tech" style="--tone:#7caaff"><img width="62" height="62" src="data:image/png;base64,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" alt=""><strong>Tecnológica</strong><small>54 campeões</small></a><a class="tile" href="#science" style="--tone:#8cda95"><img width="62" height="62" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAIk0lEQVR42u2dfYwU9RnHP7e7d8PBnQenOOWAQ0VFJbxU8LS20gM9QaOiVTEoTGmxvlANaGLsP01rTJs2JW2NKRqNbxs1ajTBxNfgW+o7ijGg2CiNWhUdARGFu5t79Y/fs3GlN7M7t7M7s9zzTSZ72d37zc58f8/r7/nNAwqFQqFQKBQKhUKhGNGoqZYfametGmAUUA/UAbXymgHSci39QB/gyd89QBfQ5TregBISDQnNwFFyTANagUOAg4DRQkyOkD6gF+gG9gJfAZ8A78vxAfCl63h9Skh4Ig4G2oFzgLnAVJGI4aAf+BTYBDwNPAV84jreYNKuPZPQidICXA+cD0yIYOKkgSlyLADmAzcCW5N24amESscC4BIhJmopHgucCyy1s9YoJaQw6oEZwJgynmMUMF1elZAi7FpdBexbbRKvP4mEeMBH4rKWCwPiffUoIQUgLumzwKtAZxlO0SPe1qPAvqRdfzqJLlbDeZndwNuAK57R2IhU2BfAXcA/gNdcx+vVOCScxzUa+CXwZyGlFHQDtwJ/ch1vZ1KvOZVkQlzH6wTeiEi1dAKbJXpHCUmGWk0nXStUAyEjRkWPREJQQhRKiBKiUEKUEIUSooQolBCFEqKEKJQQJUQxcgiJMkM7oISUjklEU65jYYru0krIMGFnrXrgVEwdb6kYDfwUGK+EDB9tQkhtRKqvDVgk1ZFKSEjpOBj4NXCEz1e6MLW5YWqrmjElqscqIeHIqAUuABb56PxB4HHgd4QvmD4RWGZnrUYlJJyqugw41OfzzcDfgQ3A80JQGFtyMXCWnbXSSkhh6WgBVgOzfL7yJabQbaPreN1CyuchT9MKXB1wDiVEyGgELg9QVT3AvcB61/H65b23MLujwhr4E4DVdtaaoIQMTUYaOAtYATT62I1ngVtcx9uT9/4uYCNmO1sYZIDFwAo7azUoIf+PucA1ok6Gwn+Bta7jbdvv/X5gC6ZqPiyagJXAwqTYk1RCpGMKcC3wY5+v7AFuBl7a/wPZJ7gN+HaYp58q556phBgyGmSWLmLoPY99wEPAg67j+cUcXwDflOjVrbGz1sQRTYidtVJiN1YGpEc2Af9yHc8NGKqL0jbf5OyJE7c9iVtCThK70eLz+WfAX4F3CowzSOmZ3CaJfRbKRBlZhIjduCrAbnQCtwMb8lzcoBkexRbvw4A1wPEjihDZiPMr4Gz8E4cbgLtdx9tbxJDNQFSqpg1YFVd8koqBjIwQsTLgJm4BbnId7+MQntLYiH5iHXAhsFzS/we8hMwGfotZeBoKXwO3Aa+ECChnEu2e8waxJx2Vjk9SFZaOCcAq4Cc+X+kFHhEXt9hArxn4GcN/DoofjhAbd9wBSYiI/zLMYy38DPBGcXF3hPTUZpThJ9dgHn5zuZ21mg8oQmSFbj7wG2BcgIu7DpNaL3bcscB5mLXycqAWWAosqdRzUSolIdMwKfUjAwK7+4AninBx8zEfOKPMv70ZuBI4sRJLv6kKSMc44FJgHv4lPS8Bd7qO93WIcQ8Te/SjCkyoGTKhWquaEHFxzxGx9xP5D4GbCLGmIapqNfDzCkl4DdCBSdWPqWYJmS2z2C818g1wB/BCsU93E+dghQSWtVQODXLOU8upulJllI7xmNU/vzREbsHpftfx9hU5Zh1wESb/1RRDDDUFs/Q7taoIkaqRX2Ae0efn4r4HrHMd78MQkrEU+EMldHkAThFXuKmaJOQEkY5xAarqrhDReJM4BjdiEoBxwsJUrZxeDtWVKoN0jMfkqfxW4PoxTwa9Xx4uU2i8icB1wO+BySQDLTLhjk40IeJVLZZo3C8HtBVTqLC9wFgpO2tNF6lYQ/Jqck8Rr6s+yRIyHbhCgqmhsLsYVSU2qB1YK+mWMSQPdcByoD1K1ZWKUDqaxB2dVUBVPRyUOMyLXf4GnF5h1zYsJopbPymJEtJewKvahkmrf1pgnHnADeIuV8P+lXbg/KjS9KmIpGMS5lF8kwt4VS8HBYASga+gwinvCALGZUSUcU5FQEYak+Bb4POVAeA54IGAMp4cjgPmUEVdGwSzME/Krk+ChLSKX+4XKH2MSRwWsxzbgul8UG3IAEvEqYmPEJGODsyei6HQjVkBfKHIIWtJ+B7AAEwGLpb0TmwS0iwzw09U3xVVVWyZZ6kFb3Eijam+nBYnIbMLGOCvMGWexWI7sIPqxWTg5FgIkeq+6QTvkJ0DXGVnrWKTge+LVA1WKSENwDFxScggphB6sIBKWwWstbNWh7i1QdgDPAbsrGIp6Y+FEIknNmPqqIJwEKYQYR1wg521zrSzlj1UukHG3AA8QxU8dcFnQm0pZYCS/H2Z8TdjthoXM1avROpvYvJZL2MadXUCfblOanbWOhmzrDu3ygh5EVgeouIyWkLk5rXJ7J8TUt3tE3I+wHRC2Co2ZLd81gb8EVOMXQ0plO2Ywrr1pTQbi4KQNLCQ0vJPXZgdULvFy/oI+J+kIzpIYGuiIYLfvwD3uI7XFZvKyiMlI+7eNZJGsUocciAvHrESnErpBV4H/gk8WcyCW0UIEVJqMMurSySVMi0CYpKKPpGK9cDdwHshC/zKT0geMbkOaIuB0yRwbDpAiOgSm/ci8DCwKUQWIh5C8qTFwpTLzMNUu58EHE4V9PDYz/kYkGzD68BrwL8leN1Xjk6hZb8xYvTHCRkzxXuajalxGi1HUhKKAyIFXULCZkxF/luYffI7yt23qqIzVcgZIxF8K6bh8EyRpPFCXKOQVE/5lm/78278txLc7hLvbgvwH7ERO4C9lWweFqvqEIIy4tYeilkPyRFjy3sNQlCjkFSfR1auOWQ670YP8MOu0fk3vlOOnSIBu+T4XI5O+d/+uBoXJ7lbdCbvptfxfR/1XC/1/D7qKb7vpz64Hyk9cnTLa+693iR2i1YoFAqFQqFQKBQKhUKRJHwHp3MpiXlGI1wAAAAASUVORK5CYII=" alt=""><strong>Científica</strong><small>60 campeões</small></a><a class="tile" href="#mystic" style="--tone:#bd93ff"><img width="62" height="62" src="data:image/png;base64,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" alt=""><strong>Mística</strong><small>55 campeões</small></a></nav><a class="all-link" href="#todos">Ver todos os campeões →</a><div id="todos"></div>
+<section id="cosmic" data-class="cosmic" style="--tone:#53c9ef"><h2>Cósmica <small>61</small></h2><div class="grid">
+<details open data-name="Adam Warlock Adam Warlock">
+<summary><span class="portrait bundled p-adam-warlock" aria-hidden="true">AW</span><span>Adam Warlock</span></summary>
+<div class="guide">
+<ol>
+<li>Inicie o contador de combo.</li>
+<li>Mantenha a pressão até 40 golpes para ganhar Fúria e aproveite essa janela para soltar o especial.</li></ol>
+<a href="https://mcocchampguides.com/adam-warlock" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Aniquilador Annihilus">
+<summary><span class="portrait bundled p-annihilus" aria-hidden="true">A</span><span>Aniquilador</span></summary>
+<div class="guide"><small>Annihilus</small>
+<ol>
+<li>Acumule Sufocamentos com ataques básicos.</li>
+<li>Pause-os com E1 e solte E2 enquanto ainda estiverem ativos.</li></ol>
+<a href="https://mcocchampguides.com/annihilus" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Arauto do Ar Air-Walker">
+<summary><span class="portrait bundled p-air-walker" aria-hidden="true">Ad</span><span>Arauto do Ar</span></summary>
+<div class="guide"><small>Air-Walker</small>
+<ol>
+<li>Carregue o pesado para sustentar o poder.</li>
+<li>Use E1 até ativar Maré Negra e então encaixe o E2.</li></ol>
+<a href="https://mcocchampguides.com/air-walker" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Beta Ray Bill Beta Ray Bill">
+<summary><span class="portrait bundled p-beta-ray-bill" aria-hidden="true">BR</span><span>Beta Ray Bill</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado e use E2 para pausar os efeitos.</li>
+<li>Empilhe Choques antes de usar E1 para provocar as explosões.</li></ol>
+<a href="https://mcocchampguides.com/beta-ray-bill" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitã Marvel (Classic) Captain Marvel (Classic)">
+<summary><span class="portrait bundled p-captain-marvel-classic" aria-hidden="true">CM</span><span>Capitã Marvel (Classic)</span></summary>
+<div class="guide"><small>Captain Marvel (Classic)</small>
+<ol>
+<li>Acumule Fúrias e segure poder para aproveitar o ataque aumentado.</li>
+<li>Use E1 se precisar de Dano Verdadeiro.</li></ol>
+<a href="https://mcocchampguides.com/captain-marvel-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitã Marvel (Movie) Captain Marvel (Movie)">
+<summary><span class="portrait bundled p-captain-marvel-movie" aria-hidden="true">CM</span><span>Capitã Marvel (Movie)</span></summary>
+<div class="guide"><small>Captain Marvel (Movie)</small>
+<ol>
+<li>Gere cargas de energia até ativar o modo Binário.</li>
+<li>Aproveite essa janela para quebrar a armadura e encaixar o especial.</li></ol>
+<a href="https://mcocchampguides.com/captain-marvel-movie" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Carina Tivan Carina Tivan">
+<summary><span class="portrait bundled p-carina-tivan" aria-hidden="true">CT</span><span>Carina Tivan</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule ganhos de poder e aproveite os golpes não bloqueáveis para pressionar.</li>
+<li>Use E2 para aplicar Corrosão.</li></ol>
+<a href="https://mcocchampguides.com/carina-tivan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Carnificina Carnage">
+<summary><span class="portrait bundled p-carnage" aria-hidden="true">C</span><span>Carnificina</span></summary>
+<div class="guide"><small>Carnage</small>
+<ol>
+<li>Abra com um pesado para causar Sangramento.</li>
+<li>Ao terminar a mutação, mantenha o bônus que deseja tornar permanente.</li>
+<li>Pressione enquanto o alvo sangra.</li></ol>
+<a href="https://mcocchampguides.com/carnage" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Corvus Glaive Corvus Glaive">
+<summary><span class="portrait bundled p-corvus-glaive" aria-hidden="true">CG</span><span>Corvus Glaive</span></summary>
+<div class="guide">
+<ol>
+<li>Apare para quebrar a armadura.</li>
+<li>Encaixe o E2 enquanto a glaive ainda tem cargas de crítico garantido.</li></ol>
+<a href="https://mcocchampguides.com/corvus-glaive" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Cull Obsidian Cull Obsidian">
+<summary><span class="portrait bundled p-cull-obsidian" aria-hidden="true">CO</span><span>Cull Obsidian</span></summary>
+<div class="guide">
+<ol>
+<li>Complete as missões ao longo da missão para começar mais forte.</li>
+<li>Ative Rout e concentre seus golpes nessa janela.</li></ol>
+<a href="https://mcocchampguides.com/cull-obsidian" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Destino (Stellar Forged) Doctor Doom (Stellar Forged)">
+<summary><span class="portrait" aria-hidden="true">DD<img alt="" referrerpolicy="no-referrer" src="https://mcocchampguides.com/portraits/doctor-doom-stellar-forged.jpg" onerror="this.onerror=()=>this.hidden=true;this.src='https://static.wikia.nocookie.net/marvel-contestofchampions/images/9/9a/Doctor_Doom_%28Stellar-Forged%29_portrait.png'"></span><span>Doutor Destino (Stellar Forged)</span></summary>
+<div class="guide"><small>Doctor Doom (Stellar Forged)</small>
+<ol>
+<li>Ganhe Pentáculos com médios e ative a aura com E1.</li>
+<li>Aproveite o ganho de poder para chegar ao E2 e aplicar Corrosão.</li></ol>
+<a href="https://mcocchampguides.com/doctor-doom-stellar-forged" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Drax Drax">
+<summary><span class="portrait bundled p-drax" aria-hidden="true">D</span><span>Drax</span></summary>
+<div class="guide">
+<ol>
+<li>Ataque para ganhar Fúrias e causar Sangramento com críticos.</li>
+<li>Em luta longa, aproveite os acúmulos antes de usar E3.</li></ol>
+<a href="https://mcocchampguides.com/drax" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Duende Vermelho Red Goblin">
+<summary><span class="portrait bundled p-red-goblin" aria-hidden="true">DV</span><span>Duende Vermelho</span></summary>
+<div class="guide"><small>Red Goblin</small>
+<ol>
+<li>Reúna tipos diferentes de bônus e use E2 para colocar bombas.</li>
+<li>Pressione durante o Frenesi para finalizar.</li></ol>
+<a href="https://mcocchampguides.com/red-goblin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fênix Phoenix">
+<summary><span class="portrait bundled p-phoenix" aria-hidden="true">F</span><span>Fênix</span></summary>
+<div class="guide"><small>Phoenix</small>
+<ol>
+<li>Gere cargas e ative a aura de chamas.</li>
+<li>Use E1 para converter a preparação em Fúrias e depois encaixe E2.</li></ol>
+<a href="https://mcocchampguides.com/phoenix" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fênix Negra Dark Phoenix">
+<summary><span class="portrait bundled p-dark-phoenix" aria-hidden="true">FN</span><span>Fênix Negra</span></summary>
+<div class="guide"><small>Dark Phoenix</small>
+<ol>
+<li>Gere brasas, use E1 para acelerar o acúmulo e descarregue com E2.</li>
+<li>Recomece quando gastar as brasas.</li></ol>
+<a href="https://mcocchampguides.com/dark-phoenix" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Galan Galan">
+<summary><span class="portrait bundled p-galan" aria-hidden="true">G</span><span>Galan</span></summary>
+<div class="guide">
+<ol>
+<li>Ganhe bônus até chegar a 100 de Massa Planetária.</li>
+<li>Ative a Colheita com pesado e use um especial para detonar quando tiver massa suficiente.</li></ol>
+<a href="https://mcocchampguides.com/galan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gamora Gamora">
+<summary><span class="portrait bundled p-gamora" aria-hidden="true">G</span><span>Gamora</span></summary>
+<div class="guide">
+<ol>
+<li>Alterne golpes leves e médios para obter bônus.</li>
+<li>Use pesado antes de expirarem e ataque durante a janela da Matadora de Deuses.</li></ol>
+<a href="https://mcocchampguides.com/gamora" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gladiador Gladiator">
+<summary><span class="portrait bundled p-gladiator" aria-hidden="true">G</span><span>Gladiador</span></summary>
+<div class="guide"><small>Gladiator</small>
+<ol>
+<li>Construa Confiança antes de investir no E2.</li>
+<li>Com o pesado não bloqueável disponível, pressione e aproveite a explosão do especial.</li></ol>
+<a href="https://mcocchampguides.com/gladiator" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gorr Gorr">
+<summary><span class="portrait bundled p-gorr" aria-hidden="true">G</span><span>Gorr</span></summary>
+<div class="guide">
+<ol>
+<li>Termine combos com o quarto leve para alternar a magia.</li>
+<li>Depois use médio–médio para aplicar os efeitos disponíveis.</li>
+<li>Faça E2 com os efeitos ativos e considere E3 em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/gorr" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Groot Groot">
+<summary><span class="portrait bundled p-groot" aria-hidden="true">G</span><span>Groot</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Pacificação ao receber críticos.</li>
+<li>Quando ela se converter em Fúria e Crueldade, concentre os combos e o especial nessa janela.</li></ol>
+<a href="https://mcocchampguides.com/groot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gwenom Gwenom">
+<summary><span class="portrait bundled p-gwenom" aria-hidden="true">G</span><span>Gwenom</span></summary>
+<div class="guide">
+<ol>
+<li>Explore os bônus da luta para empilhar Sentidos.</li>
+<li>Com os acúmulos ativos, use E2 para causar Corrosão.</li></ol>
+<a href="https://mcocchampguides.com/gwenom" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Heimdall Heimdall">
+<summary><span class="portrait bundled p-heimdall" aria-hidden="true">H</span><span>Heimdall</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule bônus com os ataques e use o pesado para conservar o bônus desejado.</li>
+<li>Depois invista no E2.</li></ol>
+<a href="https://mcocchampguides.com/heimdall" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hela Hela">
+<summary><span class="portrait bundled p-hela" aria-hidden="true">H</span><span>Hela</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado para gerar Fúrias e mantenha os espíritos com a ofensiva.</li>
+<li>Reserve o E3 para finalizar.</li></ol>
+<a href="https://mcocchampguides.com/hela" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem de Ferro Superior Superior Iron Man">
+<summary><span class="portrait bundled p-superior-iron-man" aria-hidden="true">Hd</span><span>Homem de Ferro Superior</span></summary>
+<div class="guide"><small>Superior Iron Man</small>
+<ol>
+<li>Acumule bônus e use E1 para quebrar a armadura.</li>
+<li>Use E2 com vários bônus para duplicá-los ou E3 para ganhar Fúria.</li></ol>
+<a href="https://mcocchampguides.com/superior-iron-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Symbiote) Spider-Man (Symbiote)">
+<summary><span class="portrait bundled p-spider-man-symbiote" aria-hidden="true">H(</span><span>Homem-Aranha (Symbiote)</span></summary>
+<div class="guide"><small>Spider-Man (Symbiote)</small>
+<ol>
+<li>Empilhe Quebras de Armadura com pesados.</li>
+<li>Use E2 para aproveitar o crítico contra o alvo com a defesa reduzida.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-symbiote" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulkling Hulkling">
+<summary><span class="portrait bundled p-hulkling" aria-hidden="true">H</span><span>Hulkling</span></summary>
+<div class="guide">
+<ol>
+<li>Gere cargas com golpes alternados.</li>
+<li>Bata no bloqueio para ativar o Não Bloqueável e lance o E2 durante essa janela.</li></ol>
+<a href="https://mcocchampguides.com/hulkling" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hyperion Hyperion">
+<summary><span class="portrait bundled p-hyperion" aria-hidden="true">H</span><span>Hyperion</span></summary>
+<div class="guide">
+<ol>
+<li>Apare e acerte pesados para acumular Fúrias.</li>
+<li>Com o ganho de poder ativo, use E2 para tentar atordoar ou E1 para Incinerar.</li></ol>
+<a href="https://mcocchampguides.com/hyperion" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hércules Hercules">
+<summary><span class="portrait bundled p-hercules" aria-hidden="true">H</span><span>Hércules</span></summary>
+<div class="guide"><small>Hercules</small>
+<ol>
+<li>Faça os feitos de força com pesado, interceptação e recuperação após queda, conforme a oportunidade.</li>
+<li>Intercepte com E1 para ganhar Precisão e depois com E2 para ganhar Crueldade.</li></ol>
+<a href="https://mcocchampguides.com/hercules" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ikaris Ikaris">
+<summary><span class="portrait bundled p-ikaris" aria-hidden="true">I</span><span>Ikaris</span></summary>
+<div class="guide">
+<ol>
+<li>Aproveite Energizar para repetir E1.</li>
+<li>Com Incinerações acumuladas, use E2 para multiplicá-las e reserve E3 para luta longa.</li></ol>
+<a href="https://mcocchampguides.com/ikaris" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Imperiosa Imperiosa">
+<summary><span class="portrait bundled p-imperiosa" aria-hidden="true">I</span><span>Imperiosa</span></summary>
+<div class="guide">
+<ol>
+<li>Aproveite o poder inicial para chegar ao E3 e aplicar Corrosão.</li>
+<li>Use E1 antes que ela termine para renovar o efeito.</li></ol>
+<a href="https://mcocchampguides.com/imperiosa" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Karolina Dean Karolina Dean">
+<summary><span class="portrait bundled p-karolina-dean" aria-hidden="true">KD</span><span>Karolina Dean</span></summary>
+<div class="guide">
+<ol>
+<li>Busque a zona de luz e acumule bônus antes de usar E2.</li>
+<li>Aproveite as Incinerações enquanto mantém a pressão.</li></ol>
+<a href="https://mcocchampguides.com/karolina-dean" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Knull Knull">
+<summary><span class="portrait bundled p-knull" aria-hidden="true">K</span><span>Knull</span></summary>
+<div class="guide">
+<ol>
+<li>Use médios e pesados para acumular Abismo Vivo antes da Corrupção.</li>
+<li>Ative-a com E1 e aproveite essa janela para atacar e sangrar o alvo.</li></ol>
+<a href="https://mcocchampguides.com/knull" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Maestro Maestro">
+<summary><span class="portrait bundled p-maestro" aria-hidden="true">M</span><span>Maestro</span></summary>
+<div class="guide">
+<ol>
+<li>Deixe o Neutrônio chegar ao limiar de Ira Superior.</li>
+<li>Guarde o E2 para aproveitar a Fúria nessa fase.</li></ol>
+<a href="https://mcocchampguides.com/maestro" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Medusa Medusa">
+<summary><span class="portrait bundled p-medusa" aria-hidden="true">M</span><span>Medusa</span></summary>
+<div class="guide">
+<ol>
+<li>Faça médio–médio e emende E1 enquanto as Quebras de Armadura estão ativas.</li>
+<li>Com a Armadura Estilhaçada, ataque para causar Sangramentos.</li></ol>
+<a href="https://mcocchampguides.com/medusa" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Motoqueiro Fantasma Cósmico Cosmic Ghost Rider">
+<summary><span class="portrait bundled p-cosmic-ghost-rider" aria-hidden="true">MF</span><span>Motoqueiro Fantasma Cósmico</span></summary>
+<div class="guide"><small>Cosmic Ghost Rider</small>
+<ol>
+<li>Comece com um combo terminado em leve.</li>
+<li>Carregue o pesado por um instante e cancele no E2 para ativar os julgamentos e aproveitar as Quebras de Armadura.</li></ol>
+<a href="https://mcocchampguides.com/cosmic-ghost-rider" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ms. Marvel Ms. Marvel">
+<summary><span class="portrait bundled p-ms-marvel" aria-hidden="true">MM</span><span>Ms. Marvel</span></summary>
+<div class="guide">
+<ol>
+<li>Ganhe Fúria com os ataques e conserve poder para aumentar o dano.</li>
+<li>Use E1 quando precisar ignorar resistências.</li></ol>
+<a href="https://mcocchampguides.com/ms-marvel" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ms. Marvel (Kamala Khan) Ms. Marvel (Kamala Khan)">
+<summary><span class="portrait bundled p-ms-marvel-kamala-khan" aria-hidden="true">MM</span><span>Ms. Marvel (Kamala Khan)</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado em uma abertura para ganhar Fúria.</li>
+<li>Use E1 para ampliar os acúmulos e pressione antes que expirem.</li></ol>
+<a href="https://mcocchampguides.com/ms-marvel-kamala-khan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Nova Nova">
+<summary><span class="portrait bundled p-nova" aria-hidden="true">N</span><span>Nova</span></summary>
+<div class="guide">
+<ol>
+<li>Use avanços para ganhar cargas Nova.</li>
+<li>Procure soltar E2 com cerca de 75 a 95 cargas.</li></ol>
+<a href="https://mcocchampguides.com/nova" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Campeão The Champion">
+<summary><span class="portrait bundled p-the-champion" aria-hidden="true">OC</span><span>O Campeão</span></summary>
+<div class="guide"><small>The Champion</small>
+<ol>
+<li>Acumule cargas primordiais e espere a janela de Fúria.</li>
+<li>Lance E2 nessa janela para aproveitar os críticos.</li></ol>
+<a href="https://mcocchampguides.com/the-champion" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Serpente The Serpent">
+<summary><span class="portrait bundled p-the-serpent" aria-hidden="true">OS</span><span>O Serpente</span></summary>
+<div class="guide"><small>The Serpent</small>
+<ol>
+<li>Acumule Pavor e derrube o inimigo no canto.</li>
+<li>Quando ativar a Força de Cul, prepare o E3 e mantenha a pressão.</li></ol>
+<a href="https://mcocchampguides.com/the-serpent" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Odin Odin">
+<summary><span class="portrait bundled p-odin" aria-hidden="true">O</span><span>Odin</span></summary>
+<div class="guide">
+<ol>
+<li>Derrube com pesados para gerar Força de Odin.</li>
+<li>Use E1 para adicionar Golpe Certeiro.</li>
+<li>Fique perto para preservar os bônus e solte E2 com vários bônus diferentes.</li></ol>
+<a href="https://mcocchampguides.com/odin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Phyla-Vell Phyla-Vell">
+<summary><span class="portrait bundled p-phyla-vell" aria-hidden="true">P</span><span>Phyla-Vell</span></summary>
+<div class="guide">
+<ol>
+<li>Encadeie Precisões e acumule energia.</li>
+<li>Ative a liberação e reserve E2 para essa janela.</li></ol>
+<a href="https://mcocchampguides.com/phyla-vell" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Próxima Meia-Noite Proxima Midnight">
+<summary><span class="portrait bundled p-proxima-midnight" aria-hidden="true">PM</span><span>Próxima Meia-Noite</span></summary>
+<div class="guide"><small>Proxima Midnight</small>
+<ol>
+<li>Cumpra a missão que aparece na tela para ganhar Proeza permanente.</li>
+<li>Guarde o especial de dano para depois dos objetivos.</li></ol>
+<a href="https://mcocchampguides.com/proxima-midnight" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Raio Negro Black Bolt">
+<summary><span class="portrait bundled p-black-bolt" aria-hidden="true">RN</span><span>Raio Negro</span></summary>
+<div class="guide"><small>Black Bolt</small>
+<ol>
+<li>Faça combos para gerar bônus com os críticos.</li>
+<li>Abra a armadura com E2 e use E3 em lutas longas.</li></ol>
+<a href="https://mcocchampguides.com/black-bolt" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rei Groot King Groot">
+<summary><span class="portrait bundled p-king-groot" aria-hidden="true">RG</span><span>Rei Groot</span></summary>
+<div class="guide"><small>King Groot</small>
+<ol>
+<li>Durante Malícia, use E1 para obter Quebra de Armadura permanente.</li>
+<li>Com a defesa reduzida, use E2 para aplicar Veneno.</li></ol>
+<a href="https://mcocchampguides.com/king-groot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rei Groot (Deathless) King Groot (Deathless)">
+<summary><span class="portrait bundled p-king-groot-deathless" aria-hidden="true">RG</span><span>Rei Groot (Deathless)</span></summary>
+<div class="guide"><small>King Groot (Deathless)</small>
+<ol>
+<li>Use E1 durante Malícia para quebrar a armadura.</li>
+<li>Acumule Ignição antes de gastar o E2.</li></ol>
+<a href="https://mcocchampguides.com/king-groot-deathless" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ronan Ronan">
+<summary><span class="portrait bundled p-ronan" aria-hidden="true">R</span><span>Ronan</span></summary>
+<div class="guide">
+<ol>
+<li>Use E2 para atordoar e siga com E1 para renovar o atordoamento.</li>
+<li>A duração cresce contra adversários com muitos bônus.</li></ol>
+<a href="https://mcocchampguides.com/ronan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Scream Scream">
+<summary><span class="portrait bundled p-scream" aria-hidden="true">S</span><span>Scream</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Loucura, Sangramentos e Quebras de Armadura.</li>
+<li>Com vários efeitos ativos, use E2 para detoná-los.</li></ol>
+<a href="https://mcocchampguides.com/scream" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sersi Sersi">
+<summary><span class="portrait bundled p-sersi" aria-hidden="true">S</span><span>Sersi</span></summary>
+<div class="guide">
+<ol>
+<li>Use médio–médio para acumular Transmutações.</li>
+<li>Ative o golpe de raspão com pesado, volte aos médios e lance E2 de perto com muitos acúmulos para ganhar Fúrias.</li></ol>
+<a href="https://mcocchampguides.com/sersi" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Super-Skrull Super-Skrull">
+<summary><span class="portrait bundled p-super-skrull" aria-hidden="true">S</span><span>Super-Skrull</span></summary>
+<div class="guide">
+<ol>
+<li>Controle quais bônus recebe antes de ativar a Sobrecarga.</li>
+<li>Com a combinação ofensiva preparada, use E2 para Incinerar.</li></ol>
+<a href="https://mcocchampguides.com/super-skrull" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Surfista Prateado Silver Surfer">
+<summary><span class="portrait bundled p-silver-surfer" aria-hidden="true">SP</span><span>Surfista Prateado</span></summary>
+<div class="guide"><small>Silver Surfer</small>
+<ol>
+<li>Gere tipos diferentes de bônus.</li>
+<li>Em luta longa, use E3 para obter Aptidão e depois E2 com os bônus ativos.</li></ol>
+<a href="https://mcocchampguides.com/silver-surfer" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Terrax Terrax">
+<summary><span class="portrait bundled p-terrax" aria-hidden="true">T</span><span>Terrax</span></summary>
+<div class="guide">
+<ol>
+<li>Junte poder antes de usar um especial.</li>
+<li>Com o Campo Rochoso ativo, fique perto e carregue o pesado enquanto houver poder.</li></ol>
+<a href="https://mcocchampguides.com/terrax" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Thanos Thanos">
+<summary><span class="portrait bundled p-thanos" aria-hidden="true">T</span><span>Thanos</span></summary>
+<div class="guide">
+<ol>
+<li>Faça combos para ganhar Fúria.</li>
+<li>Use os especiais conforme precisar bloquear a cura ou aplicar Dano Verdadeiro.</li></ol>
+<a href="https://mcocchampguides.com/thanos" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Thanos (Deathless) Thanos (Deathless)">
+<summary><span class="portrait bundled p-thanos-deathless" aria-hidden="true">T(</span><span>Thanos (Deathless)</span></summary>
+<div class="guide">
+<ol>
+<li>Gere energia e use E1 para ganhar Fúrias.</li>
+<li>Depois encaixe o pesado para estilhaçar a armadura.</li></ol>
+<a href="https://mcocchampguides.com/thanos-deathless" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Thor Thor">
+<summary><span class="portrait bundled p-thor" aria-hidden="true">T</span><span>Thor</span></summary>
+<div class="guide">
+<ol>
+<li>Apare para atordoar e aplicar Quebra de Armadura.</li>
+<li>Aproveite a abertura com Fúrias ativas para encaixar o especial.</li></ol>
+<a href="https://mcocchampguides.com/thor" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Venom Venom">
+<summary><span class="portrait bundled p-venom" aria-hidden="true">V</span><span>Venom</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule bônus genéticos e use E1 para consumir bônus do defensor.</li>
+<li>Se for finalizar, converta seus bônus em Fúrias com E2.</li></ol>
+<a href="https://mcocchampguides.com/venom" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Venom, o Pato Venom the Duck">
+<summary><span class="portrait bundled p-venom-the-duck" aria-hidden="true">Vo</span><span>Venom, o Pato</span></summary>
+<div class="guide"><small>Venom the Duck</small>
+<ol>
+<li>Espere a Aberração gerar um bônus desejado e registre-o com pesado ou especial.</li>
+<li>Use E3 depois de formar sua reserva.</li></ol>
+<a href="https://mcocchampguides.com/venom-the-duck" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Venompool Venompool">
+<summary><span class="portrait bundled p-venompool" aria-hidden="true">V</span><span>Venompool</span></summary>
+<div class="guide">
+<ol>
+<li>Encha o medidor e ative os bônus do liquidificador.</li>
+<li>Aproveite os bônus do adversário e as Fúrias para pressionar.</li></ol>
+<a href="https://mcocchampguides.com/venompool" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Visão (Aarkus) Vision (Aarkus)">
+<summary><span class="portrait bundled p-vision-aarkus" aria-hidden="true">V(</span><span>Visão (Aarkus)</span></summary>
+<div class="guide"><small>Vision (Aarkus)</small>
+<ol>
+<li>Fique próximo para acumular Quebras de Armadura.</li>
+<li>Use E2 para estilhaçar e E1 enquanto o efeito estiver ativo.</li></ol>
+<a href="https://mcocchampguides.com/vision-aarkus" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Vox Vox">
+<summary><span class="portrait bundled p-vox" aria-hidden="true">V</span><span>Vox</span></summary>
+<div class="guide">
+<ol>
+<li>Gere bônus e converta-os em Degeneração com o especial.</li>
+<li>Reconstrua os bônus e intensifique a Degeneração no próximo ciclo.</li></ol>
+<a href="https://mcocchampguides.com/vox" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ângela Angela">
+<summary><span class="portrait bundled p-angela" aria-hidden="true">Â</span><span>Ângela</span></summary>
+<div class="guide"><small>Angela</small>
+<ol>
+<li>Varie o nível de poder para ganhar bônus diferentes.</li>
+<li>Acerte críticos para duplicá-los e escolha o especial conforme o bônus que quer manter.</li></ol>
+<a href="https://mcocchampguides.com/angela" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<section id="skill" data-class="skill" style="--tone:#ff7474"><h2>Habilidade <small>57</small></h2><div class="grid">
+<details open data-name="Agente Venom Agent Venom">
+<summary><span class="portrait bundled p-agent-venom" aria-hidden="true">AV</span><span>Agente Venom</span></summary>
+<div class="guide"><small>Agent Venom</small>
+<ol>
+<li>Use especiais para causar Sangramento e reduzir a chance de esquiva.</li>
+<li>Mantenha os efeitos com novas sequências.</li></ol>
+<a href="https://mcocchampguides.com/agent-venom" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Attuma Attuma">
+<summary><span class="portrait bundled p-attuma" aria-hidden="true">A</span><span>Attuma</span></summary>
+<div class="guide">
+<ol>
+<li>Use especiais para manter Hidratação.</li>
+<li>Aproveite as aberturas para encaixar pesados e empilhar Concussões.</li></ol>
+<a href="https://mcocchampguides.com/attuma" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Barão Zemo Baron Zemo">
+<summary><span class="portrait bundled p-baron-zemo" aria-hidden="true">BZ</span><span>Barão Zemo</span></summary>
+<div class="guide"><small>Baron Zemo</small>
+<ol>
+<li>Guarde quase três barras e deixe o inimigo gastar poder.</li>
+<li>Use E2 para enraizá-lo, ataque durante a raiz e encaixe E1 ainda nessa janela para acumular Sangramentos.</li></ol>
+<a href="https://mcocchampguides.com/baron-zemo" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Blade Blade">
+<summary><span class="portrait bundled p-blade" aria-hidden="true">B</span><span>Blade</span></summary>
+<div class="guide">
+<ol>
+<li>Apare para fazer o oponente sangrar e ganhar poder por proximidade.</li>
+<li>Use E2 enquanto o Sangramento estiver ativo.</li></ol>
+<a href="https://mcocchampguides.com/blade" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Cavaleiro da Lua Moon Knight">
+<summary><span class="portrait bundled p-moon-knight" aria-hidden="true">Cd</span><span>Cavaleiro da Lua</span></summary>
+<div class="guide"><small>Moon Knight</small>
+<ol>
+<li>Acerte críticos para sangrar o alvo.</li>
+<li>Use E2 para aplicar Sangramentos de maior duração.</li></ol>
+<a href="https://mcocchampguides.com/moon-knight" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Chee&#x27;ilth Chee&#x27;ilth">
+<summary><span class="portrait bundled p-chee-ilth" aria-hidden="true">C</span><span>Chee&#x27;ilth</span></summary>
+<div class="guide">
+<ol>
+<li>Puna pesados e apare para empilhar Sangramentos.</li>
+<li>Use os especiais conforme precisar de Garra ou Tranquilizar.</li></ol>
+<a href="https://mcocchampguides.com/chee-ilth" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Demolidor (Classic) Daredevil (Classic)">
+<summary><span class="portrait bundled p-daredevil-classic" aria-hidden="true">D(</span><span>Demolidor (Classic)</span></summary>
+<div class="guide"><small>Daredevil (Classic)</small>
+<ol>
+<li>Use E1 para ganhar Precisão.</li>
+<li>Com os críticos fortalecidos, encaixe E2 para buscar atordoamento.</li></ol>
+<a href="https://mcocchampguides.com/daredevil-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Demolidor (Hell&#x27;s Kitchen) Daredevil (Hell&#x27;s Kitchen)">
+<summary><span class="portrait bundled p-daredevil-hell-s-kitchen" aria-hidden="true">D(</span><span>Demolidor (Hell&#x27;s Kitchen)</span></summary>
+<div class="guide"><small>Daredevil (Hell&#x27;s Kitchen)</small>
+<ol>
+<li>Suba o contador de combo até mudar de modo.</li>
+<li>Gaste o combo acumulado para ganhar Crueldade e aplicar Sangramentos.</li></ol>
+<a href="https://mcocchampguides.com/daredevil-hell-s-kitchen" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Bong Doctor Bong">
+<summary><span class="portrait bundled p-doctor-bong" aria-hidden="true">DB</span><span>Doutor Bong</span></summary>
+<div class="guide"><small>Doctor Bong</small>
+<ol>
+<li>Use especiais para acumular Reverberações.</li>
+<li>Aproveite a janela de pesados não bloqueáveis para manter a ofensiva.</li></ol>
+<a href="https://mcocchampguides.com/doctor-bong" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Elektra Elektra">
+<summary><span class="portrait bundled p-elektra" aria-hidden="true">E</span><span>Elektra</span></summary>
+<div class="guide">
+<ol>
+<li>Mantenha uma penalidade ativa no alvo.</li>
+<li>Use E1 para críticos e pressione quando a vida entrar na faixa de execução.</li></ol>
+<a href="https://mcocchampguides.com/elektra" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Elsa Bloodstone Elsa Bloodstone">
+<summary><span class="portrait bundled p-elsa-bloodstone" aria-hidden="true">EB</span><span>Elsa Bloodstone</span></summary>
+<div class="guide">
+<ol>
+<li>Aplique os efeitos das munições com combos.</li>
+<li>Use E1 para Precisão e depois E2 com os críticos preparados.</li></ol>
+<a href="https://mcocchampguides.com/elsa-bloodstone" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Falcão Falcon">
+<summary><span class="portrait bundled p-falcon" aria-hidden="true">F</span><span>Falcão</span></summary>
+<div class="guide"><small>Falcon</small>
+<ol>
+<li>Recue e segure o bloqueio para travar a mira.</li>
+<li>Concentre combos e especiais antes de a mira expirar.</li></ol>
+<a href="https://mcocchampguides.com/falcon" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Franken-Castle Franken-Castle">
+<summary><span class="portrait bundled p-franken-castle" aria-hidden="true">F</span><span>Franken-Castle</span></summary>
+<div class="guide">
+<ol>
+<li>Corra para ganhar o Não Parável e entre em Berserk.</li>
+<li>Use E1 durante essa janela.</li></ol>
+<a href="https://mcocchampguides.com/franken-castle" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Garota Esquilo Squirrel Girl">
+<summary><span class="portrait bundled p-squirrel-girl" aria-hidden="true">GE</span><span>Garota Esquilo</span></summary>
+<div class="guide"><small>Squirrel Girl</small>
+<ol>
+<li>Construa o combo e acumule Sangramentos.</li>
+<li>Use o pesado para detonar os efeitos com o Tippy-Toe na janela certa.</li></ol>
+<a href="https://mcocchampguides.com/squirrel-girl" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gata Negra Black Cat">
+<summary><span class="portrait bundled p-black-cat" aria-hidden="true">GN</span><span>Gata Negra</span></summary>
+<div class="guide"><small>Black Cat</small>
+<ol>
+<li>Passe a carta com pesado e recupere-a para melhorar o combo.</li>
+<li>Solte E2 com a carta no lado correspondente ao efeito desejado.</li></ol>
+<a href="https://mcocchampguides.com/black-cat" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gavião Arqueiro Hawkeye">
+<summary><span class="portrait bundled p-hawkeye" aria-hidden="true">GA</span><span>Gavião Arqueiro</span></summary>
+<div class="guide"><small>Hawkeye</small>
+<ol>
+<li>Use a soltura perfeita nos especiais para melhorar o Sangramento.</li>
+<li>Prepare o E3 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/hawkeye" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gwenpool Gwenpool">
+<summary><span class="portrait bundled p-gwenpool" aria-hidden="true">G</span><span>Gwenpool</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Sangramentos e use o pesado para converter um deles e renovar suas penalidades.</li>
+<li>Repita antes que expirem.</li></ol>
+<a href="https://mcocchampguides.com/gwenpool" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hit-Monkey Hit-Monkey">
+<summary><span class="portrait bundled p-hit-monkey" aria-hidden="true">H</span><span>Hit-Monkey</span></summary>
+<div class="guide">
+<ol>
+<li>Abra com médio–leve–médio para três críticos.</li>
+<li>Derrube o alvo para ativar a postura ofensiva e aproveite o próximo combo.</li></ol>
+<a href="https://mcocchampguides.com/hit-monkey" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Stealth Suit) Spider-Man (Stealth Suit)">
+<summary><span class="portrait bundled p-spider-man-stealth-suit" aria-hidden="true">H(</span><span>Homem-Aranha (Stealth Suit)</span></summary>
+<div class="guide"><small>Spider-Man (Stealth Suit)</small>
+<ol>
+<li>Escolha o cartucho antes da luta.</li>
+<li>Reaplique o efeito para ganhar Fúria e use E3 quando precisar recarregar.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-stealth-suit" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Toupeira Mole Man">
+<summary><span class="portrait bundled p-mole-man" aria-hidden="true">H</span><span>Homem-Toupeira</span></summary>
+<div class="guide"><small>Mole Man</small>
+<ol>
+<li>Acumule Massa de Monstro antes de ativar Frenesi.</li>
+<li>Use os críticos garantidos e E2 enquanto o modo estiver ativo.</li></ol>
+<a href="https://mcocchampguides.com/mole-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Justiceiro Punisher">
+<summary><span class="portrait bundled p-punisher" aria-hidden="true">J</span><span>Justiceiro</span></summary>
+<div class="guide"><small>Punisher</small>
+<ol>
+<li>Use leves para acumular impactos.</li>
+<li>Lance E2 no bloqueio e aproveite E1 com os efeitos preparados.</li></ol>
+<a href="https://mcocchampguides.com/punisher" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Karnak Karnak">
+<summary><span class="portrait bundled p-karnak" aria-hidden="true">K</span><span>Karnak</span></summary>
+<div class="guide">
+<ol>
+<li>Construa Foco e use E1 para Golpe Certeiro.</li>
+<li>Aproveite Fúria e críticos quando o adversário bloquear.</li></ol>
+<a href="https://mcocchampguides.com/karnak" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kate Bishop Kate Bishop">
+<summary><span class="portrait bundled p-kate-bishop" aria-hidden="true">KB</span><span>Kate Bishop</span></summary>
+<div class="guide">
+<ol>
+<li>Selecione a flecha de Frio Intenso para luta longa.</li>
+<li>Faça E1 com soltura perfeita e mantenha o inimigo no canto para renovar os efeitos com pesado.</li></ol>
+<a href="https://mcocchampguides.com/kate-bishop" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Killmonger Killmonger">
+<summary><span class="portrait bundled p-killmonger" aria-hidden="true">K</span><span>Killmonger</span></summary>
+<div class="guide">
+<ol>
+<li>Puna o fim de um especial para ativar Golpe Certeiro.</li>
+<li>Acumule Sangramentos e use E3 depois de vários gatilhos.</li></ol>
+<a href="https://mcocchampguides.com/killmonger" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Korg Korg">
+<summary><span class="portrait bundled p-korg" aria-hidden="true">K</span><span>Korg</span></summary>
+<div class="guide">
+<ol>
+<li>Bloqueie ataques e provoque esquivas para animar a multidão.</li>
+<li>Encaixe pesado com os acúmulos.</li></ol>
+<a href="https://mcocchampguides.com/korg" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kraven Kraven">
+<summary><span class="portrait bundled p-kraven" aria-hidden="true">K</span><span>Kraven</span></summary>
+<div class="guide">
+<ol>
+<li>Use E1 para deixar uma armadilha.</li>
+<li>Faça o adversário pisar nela e acerte críticos enquanto ele estiver enraizado.</li></ol>
+<a href="https://mcocchampguides.com/kraven" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Lumatrix Lumatrix">
+<summary><span class="portrait bundled p-lumatrix" aria-hidden="true">L</span><span>Lumatrix</span></summary>
+<div class="guide">
+<ol>
+<li>Esquive e aproveite a invisibilidade para construir Astúcia.</li>
+<li>Com oito cargas, ataque na janela de críticos garantidos.</li></ol>
+<a href="https://mcocchampguides.com/lumatrix" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="M&#x27;Baku M&#x27;Baku">
+<summary><span class="portrait bundled p-m-baku" aria-hidden="true">M</span><span>M&#x27;Baku</span></summary>
+<div class="guide">
+<ol>
+<li>Ative o rugido com pesado e acumule efeitos de Não Parável.</li>
+<li>Guarde E2 para o fim da preparação.</li></ol>
+<a href="https://mcocchampguides.com/m-baku" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mantis Mantis">
+<summary><span class="portrait bundled p-mantis" aria-hidden="true">M</span><span>Mantis</span></summary>
+<div class="guide">
+<ol>
+<li>Alterne as emoções para preparar o Sono.</li>
+<li>Enquanto o alvo dorme, carregue o pesado e cancele no E2 antes que ele acorde.</li></ol>
+<a href="https://mcocchampguides.com/mantis" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Masacre Masacre">
+<summary><span class="portrait bundled p-masacre" aria-hidden="true">M</span><span>Masacre</span></summary>
+<div class="guide">
+<ol>
+<li>Bata no bloqueio para aquecer o taco.</li>
+<li>Quando pegar fogo, ataque para Incinerar e lance E2 no bloqueio do defensor.</li></ol>
+<a href="https://mcocchampguides.com/masacre" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mercenário Bullseye">
+<summary><span class="portrait bundled p-bullseye" aria-hidden="true">M</span><span>Mercenário</span></summary>
+<div class="guide"><small>Bullseye</small>
+<ol>
+<li>Prepare o contra-ataque e ajuste a soltura do especial ao indicador de tempo.</li>
+<li>O disparo perfeito aumenta o retorno da sequência.</li></ol>
+<a href="https://mcocchampguides.com/bullseye" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Misty Knight Misty Knight">
+<summary><span class="portrait bundled p-misty-knight" aria-hidden="true">MK</span><span>Misty Knight</span></summary>
+<div class="guide">
+<ol>
+<li>Alterne aparar e esquivar para equilibrar as duas cargas.</li>
+<li>Use o especial com ambas preparadas.</li></ol>
+<a href="https://mcocchampguides.com/misty-knight" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Moondragon Moondragon">
+<summary><span class="portrait bundled p-moondragon" aria-hidden="true">M</span><span>Moondragon</span></summary>
+<div class="guide">
+<ol>
+<li>Encadeie as rajadas mentais até alcançar Transcendência.</li>
+<li>Use E2 nessa janela.</li></ol>
+<a href="https://mcocchampguides.com/moondragon" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mr. Knight Mr. Knight">
+<summary><span class="portrait bundled p-mr-knight" aria-hidden="true">MK</span><span>Mr. Knight</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves e puna pesados.</li>
+<li>Ative o Sono com E1 e aproveite a Lua Cheia para pressionar.</li></ol>
+<a href="https://mcocchampguides.com/mr-knight" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Nick Fury Nick Fury">
+<summary><span class="portrait bundled p-nick-fury" aria-hidden="true">NF</span><span>Nick Fury</span></summary>
+<div class="guide">
+<ol>
+<li>Finalize combos com leve para acumular Sangramento.</li>
+<li>Chegue ao Sangramento Interno e use as cargas táticas para ampliar a pressão.</li></ol>
+<a href="https://mcocchampguides.com/nick-fury" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Night Thrasher Night Thrasher">
+<summary><span class="portrait bundled p-night-thrasher" aria-hidden="true">NT</span><span>Night Thrasher</span></summary>
+<div class="guide">
+<ol>
+<li>Use E1 para aplicar dispositivos diferentes.</li>
+<li>Derrube o adversário para conservá-los e use E2 com a preparação pronta.</li></ol>
+<a href="https://mcocchampguides.com/night-thrasher" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Okoye Okoye">
+<summary><span class="portrait bundled p-okoye" aria-hidden="true">O</span><span>Okoye</span></summary>
+<div class="guide">
+<ol>
+<li>Construa o combo até 50, ative o bônus ofensivo e use E2.</li>
+<li>Renove os efeitos com pesado.</li></ol>
+<a href="https://mcocchampguides.com/okoye" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ossos Cruzados Crossbones">
+<summary><span class="portrait bundled p-crossbones" aria-hidden="true">OC</span><span>Ossos Cruzados</span></summary>
+<div class="guide"><small>Crossbones</small>
+<ol>
+<li>Gere Fúrias com combos.</li>
+<li>Ative a Sobrecarga para reunir mais Fúrias e pause-as enquanto mantém a pressão.</li></ol>
+<a href="https://mcocchampguides.com/crossbones" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Pantera Jabari Jabari Panther">
+<summary><span class="portrait bundled p-jabari-panther" aria-hidden="true">PJ</span><span>Pantera Jabari</span></summary>
+<div class="guide"><small>Jabari Panther</small>
+<ol>
+<li>Acumule cargas de Caçadora e ative a Caçada.</li>
+<li>Concentre os ataques e os Sangramentos nessa janela.</li></ol>
+<a href="https://mcocchampguides.com/jabari-panther" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Pantera Negra Black Panther">
+<summary><span class="portrait bundled p-black-panther" aria-hidden="true">PN</span><span>Pantera Negra</span></summary>
+<div class="guide"><small>Black Panther</small>
+<ol>
+<li>Acerte críticos para acumular Crueldade.</li>
+<li>Ative o Poder da Pantera e pressione enquanto os Sangramentos se acumulam.</li></ol>
+<a href="https://mcocchampguides.com/black-panther" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Pantera Negra (Civil War) Black Panther (Civil War)">
+<summary><span class="portrait bundled p-black-panther-civil-war" aria-hidden="true">PN</span><span>Pantera Negra (Civil War)</span></summary>
+<div class="guide"><small>Black Panther (Civil War)</small>
+<ol>
+<li>Bloqueie golpes para ganhar cargas cinéticas.</li>
+<li>Devolva a energia acumulada na próxima abertura.</li></ol>
+<a href="https://mcocchampguides.com/black-panther-civil-war" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Patriota Patriot">
+<summary><span class="portrait bundled p-patriot" aria-hidden="true">P</span><span>Patriota</span></summary>
+<div class="guide"><small>Patriot</small>
+<ol>
+<li>Aumente o combo e acumule Determinação.</li>
+<li>Ative a reversão e encaixe E2 não bloqueável.</li></ol>
+<a href="https://mcocchampguides.com/patriot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rei do Crime Kingpin">
+<summary><span class="portrait bundled p-kingpin" aria-hidden="true">Rd</span><span>Rei do Crime</span></summary>
+<div class="guide"><small>Kingpin</small>
+<ol>
+<li>Acumule Raiva até ativar a Sobrecarga.</li>
+<li>Use E1 para manter Degeneração ou aproveite os especiais durante a janela ofensiva.</li></ol>
+<a href="https://mcocchampguides.com/kingpin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ronin Ronin">
+<summary><span class="portrait bundled p-ronin" aria-hidden="true">R</span><span>Ronin</span></summary>
+<div class="guide">
+<ol>
+<li>Troque de postura para somar Crueldade.</li>
+<li>Use E2 para Sangrar ou E3 para obter Fúria em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/ronin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sabre de Prata Silver Sable">
+<summary><span class="portrait bundled p-silver-sable" aria-hidden="true">Sd</span><span>Sabre de Prata</span></summary>
+<div class="guide"><small>Silver Sable</small>
+<ol>
+<li>Use E1 para colocar minas e acumule Choques.</li>
+<li>Lance E2 posicionando o defensor sobre a mina.</li></ol>
+<a href="https://mcocchampguides.com/silver-sable" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor das Estrelas (Stellar Forged) Star-Lord (Stellar Forged)">
+<summary><span class="portrait bundled p-star-lord-stellar-forged" aria-hidden="true">Sd</span><span>Senhor das Estrelas (Stellar Forged)</span></summary>
+<div class="guide"><small>Star-Lord (Stellar Forged)</small>
+<ol>
+<li>Construa o combo para acumular Crueldade.</li>
+<li>Escolha o efeito da arma elemental para o especial.</li></ol>
+<a href="https://mcocchampguides.com/star-lord-stellar-forged" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Shang-Chi Shang-Chi">
+<summary><span class="portrait bundled p-shang-chi" aria-hidden="true">S</span><span>Shang-Chi</span></summary>
+<div class="guide">
+<ol>
+<li>Varie os finalizadores de combo para executar os golpes de Wushu.</li>
+<li>Renove-os com pesado e gaste as cargas de Chi no E2.</li></ol>
+<a href="https://mcocchampguides.com/shang-chi" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Soldado Invernal Winter Soldier">
+<summary><span class="portrait bundled p-winter-soldier" aria-hidden="true">SI</span><span>Soldado Invernal</span></summary>
+<div class="guide"><small>Winter Soldier</small>
+<ol>
+<li>Use especiais para alternar a munição.</li>
+<li>Aproveite a munição de Sangramento quando o alvo for vulnerável.</li></ol>
+<a href="https://mcocchampguides.com/winter-soldier" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Spider-Man Noir Spider-Man Noir">
+<summary><span class="portrait bundled p-spider-man-noir" aria-hidden="true">SN</span><span>Spider-Man Noir</span></summary>
+<div class="guide">
+<ol>
+<li>Cumpra as pistas que aparecem e aplique o efeito de desmoronamento.</li>
+<li>Em seguida, pressione o bloqueio.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-noir" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tarântula Negra Black Tarantula">
+<summary><span class="portrait bundled p-black-tarantula" aria-hidden="true">TN</span><span>Tarântula Negra</span></summary>
+<div class="guide"><small>Black Tarantula</small>
+<ol>
+<li>Construa o combo e acumule Astúcia.</li>
+<li>Após a esquiva, encaixe o E2 para aproveitar os raios.</li></ol>
+<a href="https://mcocchampguides.com/black-tarantula" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Thor (Ragnarok) Thor (Ragnarok)">
+<summary><span class="portrait bundled p-thor-ragnarok" aria-hidden="true">T(</span><span>Thor (Ragnarok)</span></summary>
+<div class="guide">
+<ol>
+<li>Construa o combo para ativar o Favor dos Deuses.</li>
+<li>Aproveite o ganho de poder e os Choques de contato para encadear especiais.</li></ol>
+<a href="https://mcocchampguides.com/thor-ragnarok" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Treinador Taskmaster">
+<summary><span class="portrait bundled p-taskmaster" aria-hidden="true">T</span><span>Treinador</span></summary>
+<div class="guide"><small>Taskmaster</small>
+<ol>
+<li>Observe o último ataque do defensor e use a ação indicada por Explorar Fraqueza.</li>
+<li>Repita conforme o alvo mudar.</li></ol>
+<a href="https://mcocchampguides.com/taskmaster" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Valquíria Valkyrie">
+<summary><span class="portrait bundled p-valkyrie" aria-hidden="true">V</span><span>Valquíria</span></summary>
+<div class="guide"><small>Valkyrie</small>
+<ol>
+<li>Ataque o bloqueio e atravesse os marcos do combo para ganhar Perfuração.</li>
+<li>Use E2 no bloqueio com os bônus ativos.</li></ol>
+<a href="https://mcocchampguides.com/valkyrie" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Viúva Negra Black Widow">
+<summary><span class="portrait bundled p-black-widow" aria-hidden="true">VN</span><span>Viúva Negra</span></summary>
+<div class="guide"><small>Black Widow</small>
+<ol>
+<li>Use especiais para ativar Precisão e Crueldade.</li>
+<li>Ataque enquanto os críticos estiverem fortalecidos.</li></ol>
+<a href="https://mcocchampguides.com/black-widow" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Viúva Negra (Deadly Origin) Black Widow (Deadly Origin)">
+<summary><span class="portrait bundled p-black-widow-deadly-origin" aria-hidden="true">VN</span><span>Viúva Negra (Deadly Origin)</span></summary>
+<div class="guide"><small>Black Widow (Deadly Origin)</small>
+<ol>
+<li>Faça combos completos durante a Perspicácia.</li>
+<li>Com os Choques ativos, lance E2.</li></ol>
+<a href="https://mcocchampguides.com/black-widow-deadly-origin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Yelena Belova Yelena Belova">
+<summary><span class="portrait bundled p-yelena-belova" aria-hidden="true">YB</span><span>Yelena Belova</span></summary>
+<div class="guide">
+<ol>
+<li>Construa o combo até ativar Eliminação.</li>
+<li>Concentre especiais e ataques na janela de críticos.</li></ol>
+<a href="https://mcocchampguides.com/yelena-belova" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ægon Ægon">
+<summary><span class="portrait bundled p-aegon" aria-hidden="true">Æ</span><span>Ægon</span></summary>
+<div class="guide">
+<ol>
+<li>Mantenha o combo, proteja-o nas janelas disponíveis e termine as lutas com a contagem alta para conservar o progresso quando despertado.</li></ol>
+<a href="https://mcocchampguides.com/aegon" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<section id="mutant" data-class="mutant" style="--tone:#efc352"><h2>Mutante <small>54</small></h2><div class="grid">
+<details open data-name="Apocalipse Apocalypse">
+<summary><span class="portrait bundled p-apocalypse" aria-hidden="true">A</span><span>Apocalipse</span></summary>
+<div class="guide"><small>Apocalypse</small>
+<ol>
+<li>Aumente o Código Genético ao longo da missão.</li>
+<li>Aplique penalidades com E1 e E2, renove com pesado e use E3 para fortalecer a preparação.</li></ol>
+<a href="https://mcocchampguides.com/apocalypse" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Arcanjo Archangel">
+<summary><span class="portrait bundled p-archangel" aria-hidden="true">A</span><span>Arcanjo</span></summary>
+<div class="guide"><small>Archangel</small>
+<ol>
+<li>Apare e use pesados para empilhar Sangramentos.</li>
+<li>Bloqueie golpes enquanto o alvo sangra para gerar Veneno.</li>
+<li>Continue com pesados para formar Neurotoxinas.</li></ol>
+<a href="https://mcocchampguides.com/archangel" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Bispo Bishop">
+<summary><span class="portrait bundled p-bishop" aria-hidden="true">B</span><span>Bispo</span></summary>
+<div class="guide"><small>Bishop</small>
+<ol>
+<li>Apare e absorva ataques de energia para acumular Proezas.</li>
+<li>Gaste-as no E2.</li></ol>
+<a href="https://mcocchampguides.com/bishop" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Cable Cable">
+<summary><span class="portrait bundled p-cable" aria-hidden="true">C</span><span>Cable</span></summary>
+<div class="guide">
+<ol>
+<li>Atravesse as barras de poder para ativar os efeitos.</li>
+<li>Use pesados para Degeneração e E1 antes de E2 em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/cable" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitã Britânia Captain Britain">
+<summary><span class="portrait bundled p-captain-britain" aria-hidden="true">CB</span><span>Capitã Britânia</span></summary>
+<div class="guide"><small>Captain Britain</small>
+<ol>
+<li>Aplique Exaustão e Neurochoque.</li>
+<li>Com dez cargas, entre no modo psiônico e ataque durante a janela.</li></ol>
+<a href="https://mcocchampguides.com/captain-britain" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Cassandra Nova Cassandra Nova">
+<summary><span class="portrait bundled p-cassandra-nova" aria-hidden="true">CN</span><span>Cassandra Nova</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado para acumular Intimidação.</li>
+<li>Com pelo menos 12 acúmulos, prepare os especiais e use E3 para a explosão.</li></ol>
+<a href="https://mcocchampguides.com/cassandra-nova" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ciclope (Blue Team) Cyclops (Blue Team)">
+<summary><span class="portrait bundled p-cyclops-blue-team" aria-hidden="true">C(</span><span>Ciclope (Blue Team)</span></summary>
+<div class="guide"><small>Cyclops (Blue Team)</small>
+<ol>
+<li>Faça combos de três golpes e intercepte para acumular recursos.</li>
+<li>Use os especiais durante a subida e reserve E3 para 20 cargas.</li></ol>
+<a href="https://mcocchampguides.com/cyclops-blue-team" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ciclope (New Xavier School) Cyclops (New Xavier School)">
+<summary><span class="portrait bundled p-cyclops-new-xavier-school" aria-hidden="true">C(</span><span>Ciclope (New Xavier School)</span></summary>
+<div class="guide"><small>Cyclops (New Xavier School)</small>
+<ol>
+<li>Use E1 repetidamente para acumular Quebras de Armadura.</li>
+<li>Em luta longa, finalize a preparação com E3.</li></ol>
+<a href="https://mcocchampguides.com/cyclops-new-xavier-school" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Colosso Colossus">
+<summary><span class="portrait bundled p-colossus" aria-hidden="true">C</span><span>Colosso</span></summary>
+<div class="guide"><small>Colossus</small>
+<ol>
+<li>Apare para ganhar Armadura.</li>
+<li>Carregue o pesado e cancele seu primeiro golpe no E2 para somar a Fúria ao especial.</li></ol>
+<a href="https://mcocchampguides.com/colossus" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Colosso (Era do Apocalipse) Colossus (Age of Apocalypse)">
+<summary><span class="portrait bundled p-colossus-age-of-apocalypse" aria-hidden="true">C(</span><span>Colosso (Era do Apocalipse)</span></summary>
+<div class="guide"><small>Colossus (Age of Apocalypse)</small>
+<ol>
+<li>Encadeie acertos até entrar em Berserk.</li>
+<li>Use E1 repetidamente enquanto o modo estiver ativo.</li></ol>
+<a href="https://mcocchampguides.com/colossus-age-of-apocalypse" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Dani Moonstar Dani Moonstar">
+<summary><span class="portrait bundled p-dani-moonstar" aria-hidden="true">DM</span><span>Dani Moonstar</span></summary>
+<div class="guide">
+<ol>
+<li>Ative a ilusão para fazer o adversário errar.</li>
+<li>Converta a abertura em Proezas e descarregue com E2.</li></ol>
+<a href="https://mcocchampguides.com/dani-moonstar" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Dazzler Dazzler">
+<summary><span class="portrait bundled p-dazzler" aria-hidden="true">D</span><span>Dazzler</span></summary>
+<div class="guide">
+<ol>
+<li>Construa ritmo e use E1 para preparar a janela ofensiva.</li>
+<li>Encaixe o avanço especial antes de usar E2.</li></ol>
+<a href="https://mcocchampguides.com/dazzler" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Deadpool Deadpool">
+<summary><span class="portrait bundled p-deadpool" aria-hidden="true">D</span><span>Deadpool</span></summary>
+<div class="guide">
+<ol>
+<li>Use E2 para Sangrar.</li>
+<li>Se estiver despertado e precisar recuperar vida, conserve poder para favorecer a regeneração.</li></ol>
+<a href="https://mcocchampguides.com/deadpool" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Deadpool (X-Force) Deadpool (X-Force)">
+<summary><span class="portrait bundled p-deadpool-x-force" aria-hidden="true">D(</span><span>Deadpool (X-Force)</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule cargas, use E2 para aplicar Intimidação e depois E1 para o supertapa.</li></ol>
+<a href="https://mcocchampguides.com/deadpool-x-force" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Dentes de Sabre Sabretooth">
+<summary><span class="portrait bundled p-sabretooth" aria-hidden="true">Dd</span><span>Dentes de Sabre</span></summary>
+<div class="guide"><small>Sabretooth</small>
+<ol>
+<li>Construa Fúrias e converta-as em recursos persistentes quando possível.</li>
+<li>Leve a preparação para os próximos combates.</li></ol>
+<a href="https://mcocchampguides.com/sabretooth" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Destrutor Havok">
+<summary><span class="portrait bundled p-havok" aria-hidden="true">D</span><span>Destrutor</span></summary>
+<div class="guide"><small>Havok</small>
+<ol>
+<li>Acumule Plasma em si e no alvo.</li>
+<li>Quando os acúmulos estiverem altos, use E3 para a detonação.</li></ol>
+<a href="https://mcocchampguides.com/havok" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Domino Domino">
+<summary><span class="portrait bundled p-domino" aria-hidden="true">D</span><span>Domino</span></summary>
+<div class="guide">
+<ol>
+<li>Construa o combo e aproveite a Sorte para usar seus especiais.</li>
+<li>Use E1 para renovar o efeito ou E2 para dano.</li></ol>
+<a href="https://mcocchampguides.com/domino" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Emma Frost Emma Frost">
+<summary><span class="portrait bundled p-emma-frost" aria-hidden="true">EF</span><span>Emma Frost</span></summary>
+<div class="guide">
+<ol>
+<li>Apare enquanto estiver em Diamante.</li>
+<li>Ganhe a corrida de poder para mudar para Telepata e use E2 nesse estado.</li></ol>
+<a href="https://mcocchampguides.com/emma-frost" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fera Beast">
+<summary><span class="portrait bundled p-beast" aria-hidden="true">F</span><span>Fera</span></summary>
+<div class="guide"><small>Beast</small>
+<ol>
+<li>Controle a sequência das garras para acumular Rupturas.</li>
+<li>Prepare o estado ofensivo e use E2 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/beast" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gambit Gambit">
+<summary><span class="portrait bundled p-gambit" aria-hidden="true">G</span><span>Gambit</span></summary>
+<div class="guide">
+<ol>
+<li>Segure o bloqueio para acumular cargas cinéticas.</li>
+<li>Carregue o pesado para convertê-las em Proezas e então use o especial.</li></ol>
+<a href="https://mcocchampguides.com/gambit" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gentle Gentle">
+<summary><span class="portrait bundled p-gentle" aria-hidden="true">G</span><span>Gentle</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Massa Muscular e use E1 para preparar o ataque.</li>
+<li>Solte E2 com a massa no máximo.</li></ol>
+<a href="https://mcocchampguides.com/gentle" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Goldpool Goldpool">
+<summary><span class="portrait bundled p-goldpool" aria-hidden="true">G</span><span>Goldpool</span></summary>
+<div class="guide">
+<ol>
+<li>Chegue a 20 golpes para provocar o adversário.</li>
+<li>Use E2 para a dança e E3 para renovar em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/goldpool" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Groxo Toad">
+<summary><span class="portrait bundled p-toad" aria-hidden="true">G</span><span>Groxo</span></summary>
+<div class="guide"><small>Toad</small>
+<ol>
+<li>Empilhe Venenos e acumule Proezas.</li>
+<li>Use E2 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/toad" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem de Gelo Iceman">
+<summary><span class="portrait bundled p-iceman" aria-hidden="true">Hd</span><span>Homem de Gelo</span></summary>
+<div class="guide"><small>Iceman</small>
+<ol>
+<li>Acerte críticos e use E1 para Frio Intenso.</li>
+<li>Detone as cargas de gelo com pesado na abertura seguinte.</li></ol>
+<a href="https://mcocchampguides.com/iceman" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Jean Grey Jean Grey">
+<summary><span class="portrait bundled p-jean-grey" aria-hidden="true">JG</span><span>Jean Grey</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves para preparar os recursos, encaixe pesado e converta-os com E1.</li>
+<li>Faça E2 depois dessa preparação.</li></ol>
+<a href="https://mcocchampguides.com/jean-grey" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Jubilee Jubilee">
+<summary><span class="portrait bundled p-jubilee" aria-hidden="true">J</span><span>Jubilee</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Proezas, escolha a cor do fogo de artifício e ative a Sobrecarga.</li>
+<li>E3 ajuda a conservar os ganhos na luta longa.</li></ol>
+<a href="https://mcocchampguides.com/jubilee" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kitty Pryde Kitty Pryde">
+<summary><span class="portrait bundled p-kitty-pryde" aria-hidden="true">KP</span><span>Kitty Pryde</span></summary>
+<div class="guide">
+<ol>
+<li>Consiga pelo menos três Proezas e avance para entrar em fase.</li>
+<li>Use E1 para Incinerar e E2 durante a fase para dano.</li></ol>
+<a href="https://mcocchampguides.com/kitty-pryde" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Magik (Stellar Forged) Magik (Stellar Forged)">
+<summary><span class="portrait" aria-hidden="true">M(</span><span>Magik (Stellar Forged)</span></summary>
+<div class="guide"><small>Variante anunciada · rotação pendente</small>
+<ol>
+<li>A Kabam anunciou a versão mutante com barra de poder fraturada.</li>
+<li>Até 08/12/2026, não encontrei uma sequência de combate confirmada para essa variante.</li></ol>
+<a href="https://playcontestofchampions.com/news/magik-stellar-forged-piece-locations/" target="_blank" rel="noopener">Anúncio da Kabam ↗</a></div>
+</details>
+<details open data-name="Magneto Magneto">
+<summary><span class="portrait bundled p-magneto" aria-hidden="true">M</span><span>Magneto</span></summary>
+<div class="guide">
+<ol>
+<li>Derrube o inimigo, carregue pesados para multiplicar as Proezas e use E3 com muitos acúmulos.</li>
+<li>É especialmente eficaz contra Metal.</li></ol>
+<a href="https://mcocchampguides.com/magneto" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Magneto (White) Magneto (White)">
+<summary><span class="portrait bundled p-magneto-white" aria-hidden="true">M(</span><span>Magneto (White)</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Proezas.</li>
+<li>Use E1 para quebrar a armadura e E2 para aplicar Sangramentos.</li></ol>
+<a href="https://mcocchampguides.com/magneto-white" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mancha Solar Sunspot">
+<summary><span class="portrait bundled p-sunspot" aria-hidden="true">MS</span><span>Mancha Solar</span></summary>
+<div class="guide"><small>Sunspot</small>
+<ol>
+<li>Use E1 para aumentar os estados de Chama.</li>
+<li>Apare e carregue o pesado para recuperar cargas antes de soltar E2.</li></ol>
+<a href="https://mcocchampguides.com/sunspot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Massacre Onslaught">
+<summary><span class="portrait bundled p-onslaught" aria-hidden="true">M</span><span>Massacre</span></summary>
+<div class="guide"><small>Onslaught</small>
+<ol>
+<li>Apare e use E1 para empilhar Neurochoques.</li>
+<li>Derrube com pesado para pausar os efeitos e encaixe E2 antes de perdê-los.</li></ol>
+<a href="https://mcocchampguides.com/onslaught" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Namor Namor">
+<summary><span class="portrait bundled p-namor" aria-hidden="true">N</span><span>Namor</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Ultraje para entrar em Imperius Rex.</li>
+<li>Aproveite a janela para encadear especiais antes que o poder acabe.</li></ol>
+<a href="https://mcocchampguides.com/namor" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Negasonic Negasonic">
+<summary><span class="portrait bundled p-negasonic" aria-hidden="true">N</span><span>Negasonic</span></summary>
+<div class="guide">
+<ol>
+<li>Use médios para empilhar efeitos e aproveite os toques durante E2.</li>
+<li>Use leves para pausar e E1 para renovar.</li></ol>
+<a href="https://mcocchampguides.com/negasonic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Northstar Northstar">
+<summary><span class="portrait bundled p-northstar" aria-hidden="true">N</span><span>Northstar</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves para acumular Reverberação.</li>
+<li>Faça o E2 após avançar e repita E1 durante a janela de velocidade.</li></ol>
+<a href="https://mcocchampguides.com/northstar" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Noturno Nightcrawler">
+<summary><span class="portrait bundled p-nightcrawler" aria-hidden="true">N</span><span>Noturno</span></summary>
+<div class="guide"><small>Nightcrawler</small>
+<ol>
+<li>Esquive para ganhar Proeza e acerte críticos para Sangrar.</li>
+<li>Em luta longa, prepare o E3.</li></ol>
+<a href="https://mcocchampguides.com/nightcrawler" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Pixie Pixie">
+<summary><span class="portrait bundled p-pixie" aria-hidden="true">P</span><span>Pixie</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado e explore a esquiva.</li>
+<li>Use E2 para Proeza e depois repita E1.</li></ol>
+<a href="https://mcocchampguides.com/pixie" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Platinumpool Platinumpool">
+<summary><span class="portrait bundled p-platinumpool" aria-hidden="true">P</span><span>Platinumpool</span></summary>
+<div class="guide">
+<ol>
+<li>Observe as três cartas sorteadas.</li>
+<li>Use E1 para Sangrar, pesado para ganhar Proeza e então E2 ou E3 conforme a mão.</li></ol>
+<a href="https://mcocchampguides.com/platinumpool" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Professor X Professor X">
+<summary><span class="portrait bundled p-professor-x" aria-hidden="true">PX</span><span>Professor X</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado para gerar Canalização e use E1 para chegar a 100.</li>
+<li>Durante Controle Mental, encadeie os especiais.</li></ol>
+<a href="https://mcocchampguides.com/professor-x" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Psylocke Psylocke">
+<summary><span class="portrait bundled p-psylocke" aria-hidden="true">P</span><span>Psylocke</span></summary>
+<div class="guide">
+<ol>
+<li>Drene o poder inimigo até zero para reunir cargas psi.</li>
+<li>Use E2 para travar a barra ou E3 para queimá-la.</li></ol>
+<a href="https://mcocchampguides.com/psylocke" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Pó Dust">
+<summary><span class="portrait bundled p-dust" aria-hidden="true">P</span><span>Pó</span></summary>
+<div class="guide"><small>Dust</small>
+<ol>
+<li>Empilhe Areia no defensor e converta com leves.</li>
+<li>Durante a Tempestade de Areia, use E2.</li></ol>
+<a href="https://mcocchampguides.com/dust" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Samurai de Prata Silver Samurai">
+<summary><span class="portrait bundled p-silver-samurai" aria-hidden="true">Sd</span><span>Samurai de Prata</span></summary>
+<div class="guide"><small>Silver Samurai</small>
+<ol>
+<li>Construa o combo e gaste-o com E2.</li>
+<li>Com Intimidação aplicada, pressione durante a janela não bloqueável.</li></ol>
+<a href="https://mcocchampguides.com/silver-samurai" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sauron Sauron">
+<summary><span class="portrait bundled p-sauron" aria-hidden="true">S</span><span>Sauron</span></summary>
+<div class="guide">
+<ol>
+<li>Provoque falhas e acumule Proezas.</li>
+<li>Concentre os especiais no Modo Extinção.</li></ol>
+<a href="https://mcocchampguides.com/sauron" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor Sinistro Mister Sinister">
+<summary><span class="portrait bundled p-mister-sinister" aria-hidden="true">SS</span><span>Senhor Sinistro</span></summary>
+<div class="guide"><small>Mister Sinister</small>
+<ol>
+<li>Carregue o pesado para gerar Sangramentos em si mesmo.</li>
+<li>Cancele no E1 para transferi-los e provocar Degeneração.</li></ol>
+<a href="https://mcocchampguides.com/mister-sinister" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Shatterstar Shatterstar">
+<summary><span class="portrait bundled p-shatterstar" aria-hidden="true">S</span><span>Shatterstar</span></summary>
+<div class="guide">
+<ol>
+<li>Empilhe Intimidação e use E3 cedo em luta longa.</li>
+<li>Depois alterne E2 e E1 para as explosões de Sangramento.</li></ol>
+<a href="https://mcocchampguides.com/shatterstar" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Stryfe Stryfe">
+<summary><span class="portrait bundled p-stryfe" aria-hidden="true">S</span><span>Stryfe</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule cargas e use E1 para Choque e invisibilidade.</li>
+<li>Aproveite essa abertura para preparar E2.</li></ol>
+<a href="https://mcocchampguides.com/stryfe" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tempestade (Classic) Storm (Classic)">
+<summary><span class="portrait bundled p-storm-classic" aria-hidden="true">T(</span><span>Tempestade (Classic)</span></summary>
+<div class="guide"><small>Storm (Classic)</small>
+<ol>
+<li>Acerte críticos para ganhar Proezas.</li>
+<li>Descarregue com E2 para atordoar ou E1 para aplicar Choque.</li></ol>
+<a href="https://mcocchampguides.com/storm-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tempestade (Pyramid X) Storm (Pyramid X)">
+<summary><span class="portrait bundled p-storm-pyramid-x" aria-hidden="true">T(</span><span>Tempestade (Pyramid X)</span></summary>
+<div class="guide"><small>Storm (Pyramid X)</small>
+<ol>
+<li>Escolha a tempestade no pré-combate, acumule Proezas e cancele a carga do pesado em E2.</li></ol>
+<a href="https://mcocchampguides.com/storm-pyramid-x" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Vampira Rogue">
+<summary><span class="portrait bundled p-rogue" aria-hidden="true">V</span><span>Vampira</span></summary>
+<div class="guide"><small>Rogue</small>
+<ol>
+<li>Use E1 para roubar bônus e mantenha contato para conservá-los.</li>
+<li>E2 rouba poder e ajuda a encadear o próximo especial.</li></ol>
+<a href="https://mcocchampguides.com/rogue" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Velho Logan Old Man Logan">
+<summary><span class="portrait bundled p-old-man-logan" aria-hidden="true">VL</span><span>Velho Logan</span></summary>
+<div class="guide"><small>Old Man Logan</small>
+<ol>
+<li>Acumule Sangramentos e converta a preparação em Fúrias.</li>
+<li>Use E2 com as Fúrias ativas.</li></ol>
+<a href="https://mcocchampguides.com/old-man-logan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wolverine Wolverine">
+<summary><span class="portrait bundled p-wolverine" aria-hidden="true">W</span><span>Wolverine</span></summary>
+<div class="guide">
+<ol>
+<li>Conserve poder para favorecer a Regeneração.</li>
+<li>Empilhe Sangramentos com básicos e use E3 quando puder abrir mão do poder.</li></ol>
+<a href="https://mcocchampguides.com/wolverine" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wolverine (Weapon X) Wolverine (Weapon X)">
+<summary><span class="portrait bundled p-wolverine-weapon-x" aria-hidden="true">W(</span><span>Wolverine (Weapon X)</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Raiva até entrar em Berserk.</li>
+<li>Use E2 antes de a janela terminar para prolongar o modo.</li></ol>
+<a href="https://mcocchampguides.com/wolverine-weapon-x" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wolverine (X-23) Wolverine (X-23)">
+<summary><span class="portrait bundled p-wolverine-x-23" aria-hidden="true">W(</span><span>Wolverine (X-23)</span></summary>
+<div class="guide">
+<ol>
+<li>Construa Frenesi e acumule Sangramentos com os ataques.</li>
+<li>Aproveite a janela de Evisceração para atordoar e continuar atacando.</li></ol>
+<a href="https://mcocchampguides.com/wolverine-x-23" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ômega Vermelho Omega Red">
+<summary><span class="portrait bundled p-omega-red" aria-hidden="true">ÔV</span><span>Ômega Vermelho</span></summary>
+<div class="guide"><small>Omega Red</small>
+<ol>
+<li>Fique perto para acumular Esporos.</li>
+<li>Use pesado para fixá-los com Degeneração e E2 para ativar o Campo da Morte.</li></ol>
+<a href="https://mcocchampguides.com/omega-red" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<section id="tech" data-class="tech" style="--tone:#7caaff"><h2>Tecnológica <small>54</small></h2><div class="grid">
+<details open data-name="Arcade Arcade">
+<summary><span class="portrait bundled p-arcade" aria-hidden="true">A</span><span>Arcade</span></summary>
+<div class="guide">
+<ol>
+<li>Use o pesado para posicionar a nuvem.</li>
+<li>Acumule 10 fichas e aproveite o autobloqueio antes do E2.</li></ol>
+<a href="https://mcocchampguides.com/arcade" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Arnim Zola Arnim Zola">
+<summary><span class="portrait bundled p-arnim-zola" aria-hidden="true">AZ</span><span>Arnim Zola</span></summary>
+<div class="guide">
+<ol>
+<li>Trave o alvo e aplique Desintegração.</li>
+<li>Aproveite Energizar para chegar ao E2 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/arnim-zola" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Bastião Bastion">
+<summary><span class="portrait bundled p-bastion" aria-hidden="true">B</span><span>Bastião</span></summary>
+<div class="guide"><small>Bastion</small>
+<ol>
+<li>Faça combos até acumular 30 cargas de vírus.</li>
+<li>Com a infecção ativa, encaixe pesado e E1.</li></ol>
+<a href="https://mcocchampguides.com/bastion" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitão América (Sam Wilson) Captain America (Sam Wilson)">
+<summary><span class="portrait bundled p-captain-america-sam-wilson" aria-hidden="true">CA</span><span>Capitão América (Sam Wilson)</span></summary>
+<div class="guide"><small>Captain America (Sam Wilson)</small>
+<ol>
+<li>Ative a mira e acumule Armaduras.</li>
+<li>Use E1 para preparar a sequência e E2 para descarregar.</li></ol>
+<a href="https://mcocchampguides.com/captain-america-sam-wilson" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Caveira Vermelha Red Skull">
+<summary><span class="portrait bundled p-red-skull" aria-hidden="true">CV</span><span>Caveira Vermelha</span></summary>
+<div class="guide"><small>Red Skull</small>
+<ol>
+<li>Acumule Armaduras e receba golpes no bloqueio para drenar poder.</li>
+<li>Use E2 para Choques e E3 para recuperar os recursos.</li></ol>
+<a href="https://mcocchampguides.com/red-skull" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Centurião Prateado Silver Centurion">
+<summary><span class="portrait bundled p-silver-centurion" aria-hidden="true">CP</span><span>Centurião Prateado</span></summary>
+<div class="guide"><small>Silver Centurion</small>
+<ol>
+<li>Combine Incineração e Choque para formar Plasma.</li>
+<li>Com a mira ativa, termine combos com médio e use E2.</li></ol>
+<a href="https://mcocchampguides.com/silver-centurion" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Civil Warrior Civil Warrior">
+<summary><span class="portrait bundled p-civil-warrior" aria-hidden="true">CW</span><span>Civil Warrior</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Armaduras e converta-as em Fúrias segurando o bloqueio após recuar.</li>
+<li>Use E2 para queimar poder.</li></ol>
+<a href="https://mcocchampguides.com/civil-warrior" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Coração de Ferro Ironheart">
+<summary><span class="portrait bundled p-ironheart" aria-hidden="true">Cd</span><span>Coração de Ferro</span></summary>
+<div class="guide"><small>Ironheart</small>
+<ol>
+<li>Selecione o tipo de dano no pré-combate.</li>
+<li>Acumule repulsores antes de descarregar o E2.</li></ol>
+<a href="https://mcocchampguides.com/ironheart" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Darkhawk Darkhawk">
+<summary><span class="portrait bundled p-darkhawk" aria-hidden="true">D</span><span>Darkhawk</span></summary>
+<div class="guide">
+<ol>
+<li>Use E2 para entrar em Furtividade.</li>
+<li>Em luta longa, E3 ativa o Modo Nulo para causar Choque.</li></ol>
+<a href="https://mcocchampguides.com/darkhawk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Octopus Doctor Octopus">
+<summary><span class="portrait bundled p-doctor-octopus" aria-hidden="true">DO</span><span>Doutor Octopus</span></summary>
+<div class="guide"><small>Doctor Octopus</small>
+<ol>
+<li>Conduza a pesquisa desejada a 100 para ativar a descoberta correspondente.</li>
+<li>Use E3 com a descoberta ativa para duplicar o efeito.</li></ol>
+<a href="https://mcocchampguides.com/doctor-octopus" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Duende Macabro Hobgoblin">
+<summary><span class="portrait bundled p-hobgoblin" aria-hidden="true">DM</span><span>Duende Macabro</span></summary>
+<div class="guide"><small>Hobgoblin</small>
+<ol>
+<li>Acumule cargas e ative a risada.</li>
+<li>Use E2 durante a preparação e E3 para reiniciar o ciclo em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/hobgoblin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Duende Verde Green Goblin">
+<summary><span class="portrait bundled p-green-goblin" aria-hidden="true">DV</span><span>Duende Verde</span></summary>
+<div class="guide"><small>Green Goblin</small>
+<ol>
+<li>Equilibre Astúcia e Loucura para preparar os efeitos dos especiais.</li>
+<li>Use E3 quando já tiver acúmulos.</li></ol>
+<a href="https://mcocchampguides.com/green-goblin" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Esmaga-Aranha Spider-Slayer">
+<summary><span class="portrait bundled p-spider-slayer" aria-hidden="true">E</span><span>Esmaga-Aranha</span></summary>
+<div class="guide"><small>Spider-Slayer</small>
+<ol>
+<li>Cumpra a manchete que aparece na tela.</li>
+<li>Acumule Armaduras e aproveite a Falha do alvo para queimar poder.</li></ol>
+<a href="https://mcocchampguides.com/spider-slayer" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fantasma Ghost">
+<summary><span class="portrait bundled p-ghost" aria-hidden="true">F</span><span>Fantasma</span></summary>
+<div class="guide"><small>Ghost</small>
+<ol>
+<li>Recue para entrar em fase.</li>
+<li>Deixe o golpe adversário atravessá-la e contra-ataque.</li>
+<li>Lance E2 a partir da fase para garantir críticos.</li></ol>
+<a href="https://mcocchampguides.com/ghost" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gatuno Prowler">
+<summary><span class="portrait bundled p-prowler" aria-hidden="true">G</span><span>Gatuno</span></summary>
+<div class="guide"><small>Prowler</small>
+<ol>
+<li>Induza o adversário a usar especiais.</li>
+<li>Explore a janela de Falha e encaixe E2 com os efeitos preparados.</li></ol>
+<a href="https://mcocchampguides.com/prowler" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Guardião Guardian">
+<summary><span class="portrait bundled p-guardian" aria-hidden="true">G</span><span>Guardião</span></summary>
+<div class="guide"><small>Guardian</small>
+<ol>
+<li>Construa o Campo de Força com E1.</li>
+<li>Apare os golpes dos especiais que souber bloquear e descarregue as cargas com E2.</li></ol>
+<a href="https://mcocchampguides.com/guardian" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Guillotine 2099 Guillotine 2099">
+<summary><span class="portrait bundled p-guillotine-2099" aria-hidden="true">G2</span><span>Guillotine 2099</span></summary>
+<div class="guide">
+<ol>
+<li>Escolha os pré-combates, preserve o combo e use E2 durante a construção.</li>
+<li>Finalize com E3 abaixo de 5% de vida para levar 100 golpes à próxima luta.</li></ol>
+<a href="https://mcocchampguides.com/guillotine-2099" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem de Ferro (Classic) Iron Man (Classic)">
+<summary><span class="portrait bundled p-iron-man-classic" aria-hidden="true">Hd</span><span>Homem de Ferro (Classic)</span></summary>
+<div class="guide"><small>Iron Man (Classic)</small>
+<ol>
+<li>Acumule 12 Armaduras para ativar o Reator Arc.</li>
+<li>Aproveite essa janela para gastar poder.</li></ol>
+<a href="https://mcocchampguides.com/iron-man-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem de Ferro (Infamous) Iron Man (Infamous)">
+<summary><span class="portrait bundled p-iron-man-infamous" aria-hidden="true">Hd</span><span>Homem de Ferro (Infamous)</span></summary>
+<div class="guide"><small>Iron Man (Infamous)</small>
+<ol>
+<li>Use médios para aplicar Choque.</li>
+<li>Carregue o pesado para entrar na Aura de Ferro e lance E2 durante a aura.</li></ol>
+<a href="https://mcocchampguides.com/iron-man-infamous" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem de Ferro (IW) Iron Man (IW)">
+<summary><span class="portrait bundled p-iron-man-iw" aria-hidden="true">Hd</span><span>Homem de Ferro (IW)</span></summary>
+<div class="guide"><small>Iron Man (IW)</small>
+<ol>
+<li>Aplique Choque com E1 e Incineração com E2.</li>
+<li>Acerte o repulsor enquanto os efeitos coincidem para formar Plasma.</li></ol>
+<a href="https://mcocchampguides.com/iron-man-iw" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Stark Enhanced) Spider-Man (Stark Enhanced)">
+<summary><span class="portrait bundled p-spider-man-stark-enhanced" aria-hidden="true">H(</span><span>Homem-Aranha (Stark Enhanced)</span></summary>
+<div class="guide"><small>Spider-Man (Stark Enhanced)</small>
+<ol>
+<li>Esquive para acumular Equilíbrio antes de atacar.</li>
+<li>Com várias cargas, aplique o E2 para causar Choque.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-stark-enhanced" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Formiga (Future) Ant-Man (Future)">
+<summary><span class="portrait bundled p-ant-man-future" aria-hidden="true">H(</span><span>Homem-Formiga (Future)</span></summary>
+<div class="guide"><small>Ant-Man (Future)</small>
+<ol>
+<li>Acerte golpes para preparar a Detonação de Poder.</li>
+<li>Com o enxame ativo, use E2.</li></ol>
+<a href="https://mcocchampguides.com/ant-man-future" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Howard, o Pato Howard the Duck">
+<summary><span class="portrait bundled p-howard-the-duck" aria-hidden="true">Ho</span><span>Howard, o Pato</span></summary>
+<div class="guide"><small>Howard the Duck</small>
+<ol>
+<li>Ative o modo automático de toques no pré-combate se preferir.</li>
+<li>Acumule Fúrias, quebre a armadura com pesado e use E2.</li></ol>
+<a href="https://mcocchampguides.com/howard-the-duck" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulkbuster Hulkbuster">
+<summary><span class="portrait bundled p-hulkbuster" aria-hidden="true">H</span><span>Hulkbuster</span></summary>
+<div class="guide">
+<ol>
+<li>Use pesados para aplicar Choque e encurrale o adversário.</li>
+<li>Solte E2 no bloqueio para explorar a quebra de guarda.</li></ol>
+<a href="https://mcocchampguides.com/hulkbuster" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Jack O&#x27;Lantern Jack O&#x27;Lantern">
+<summary><span class="portrait bundled p-jack-o-lantern" aria-hidden="true">JO</span><span>Jack O&#x27;Lantern</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Inflamado e use E1 para ganhar Precisão.</li>
+<li>Guarde E2 para a janela de dano.</li></ol>
+<a href="https://mcocchampguides.com/jack-o-lantern" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kang, o Conquistador Kang the Conqueror">
+<summary><span class="portrait bundled p-kang-the-conqueror" aria-hidden="true">Ko</span><span>Kang, o Conquistador</span></summary>
+<div class="guide"><small>Kang the Conqueror</small>
+<ol>
+<li>Use E1 para atordoar.</li>
+<li>Quando o defensor acumular poder, use E2 para esvaziar a barra dele.</li></ol>
+<a href="https://mcocchampguides.com/kang-the-conqueror" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Lady Letal Lady Deathstrike">
+<summary><span class="portrait bundled p-lady-deathstrike" aria-hidden="true">LL</span><span>Lady Letal</span></summary>
+<div class="guide"><small>Lady Deathstrike</small>
+<ol>
+<li>Aplique Rupturas com as garras.</li>
+<li>Use E2 para chegar a 70 cargas e depois E1 durante Ferocidade.</li></ol>
+<a href="https://mcocchampguides.com/lady-deathstrike" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mysterio Mysterio">
+<summary><span class="portrait bundled p-mysterio" aria-hidden="true">M</span><span>Mysterio</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule três gases químicos e use E3 para ganhar Frenesi.</li>
+<li>Encaixe o pesado durante a Fúria para aplicar o Veneno.</li></ol>
+<a href="https://mcocchampguides.com/mysterio" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Máquina de Combate War Machine">
+<summary><span class="portrait bundled p-war-machine" aria-hidden="true">Md</span><span>Máquina de Combate</span></summary>
+<div class="guide"><small>War Machine</small>
+<ol>
+<li>Aplique Quebras de Armadura, gere Fúria e acumule Rupturas.</li>
+<li>Renove os efeitos antes que expirem.</li></ol>
+<a href="https://mcocchampguides.com/war-machine" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Nebula Nebula">
+<summary><span class="portrait bundled p-nebula" aria-hidden="true">N</span><span>Nebula</span></summary>
+<div class="guide">
+<ol>
+<li>Segure o bloqueio para acumular cargas.</li>
+<li>Apare para convertê-las em Choques no adversário e use E2 imediatamente para duplicá-los.</li></ol>
+<a href="https://mcocchampguides.com/nebula" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Nimrod Nimrod">
+<summary><span class="portrait bundled p-nimrod" aria-hidden="true">N</span><span>Nimrod</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Armaduras e chegue a dez cargas de Protocolo.</li>
+<li>Lance E2 no modo Erradicação.</li></ol>
+<a href="https://mcocchampguides.com/nimrod" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Criador The Maker">
+<summary><span class="portrait bundled p-the-maker" aria-hidden="true">OC</span><span>O Criador</span></summary>
+<div class="guide"><small>The Maker</small>
+<ol>
+<li>Plante a mina e posicione-se para o adversário passar sobre ela.</li>
+<li>Ataque durante a abertura da explosão.</li></ol>
+<a href="https://mcocchampguides.com/the-maker" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Patriota de Ferro Iron Patriot">
+<summary><span class="portrait bundled p-iron-patriot" aria-hidden="true">Pd</span><span>Patriota de Ferro</span></summary>
+<div class="guide"><small>Iron Patriot</small>
+<ol>
+<li>Use E1 para quebrar a armadura.</li>
+<li>Contra o alvo vulnerável, E2 ou E3 cria uma janela de atordoamento.</li></ol>
+<a href="https://mcocchampguides.com/iron-patriot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Peni Parker Peni Parker">
+<summary><span class="portrait bundled p-peni-parker" aria-hidden="true">PP</span><span>Peni Parker</span></summary>
+<div class="guide">
+<ol>
+<li>Deixe o adversário ganhar poder para acumular cargas da aranha.</li>
+<li>Gaste-as no E2.</li></ol>
+<a href="https://mcocchampguides.com/peni-parker" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Psycho-Man Psycho-Man">
+<summary><span class="portrait bundled p-psycho-man" aria-hidden="true">P</span><span>Psycho-Man</span></summary>
+<div class="guide">
+<ol>
+<li>Alterne os modos e puna a ação correspondente ao modo ativo.</li>
+<li>Use E2 para Fúria e E1 para Choques.</li></ol>
+<a href="https://mcocchampguides.com/psycho-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Punisher 2099 Punisher 2099">
+<summary><span class="portrait bundled p-punisher-2099" aria-hidden="true">P2</span><span>Punisher 2099</span></summary>
+<div class="guide">
+<ol>
+<li>Conserve a bateria até 100% para entrar em Sobrecarga.</li>
+<li>Use E2 para quebrar a armadura nessa fase.</li></ol>
+<a href="https://mcocchampguides.com/punisher-2099" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rocket Raccoon Rocket Raccoon">
+<summary><span class="portrait bundled p-rocket-raccoon" aria-hidden="true">RR</span><span>Rocket Raccoon</span></summary>
+<div class="guide">
+<ol>
+<li>Faça críticos para gerar sucata.</li>
+<li>Quebre a armadura antes de usar a granada do E2.</li></ol>
+<a href="https://mcocchampguides.com/rocket-raccoon" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ruby Thursday Ruby Thursday">
+<summary><span class="portrait bundled p-ruby-thursday" aria-hidden="true">RT</span><span>Ruby Thursday</span></summary>
+<div class="guide">
+<ol>
+<li>Comece com E1 para ativar os circuitos.</li>
+<li>Corra até duas barras e encaixe E2 perto do fim da janela.</li></ol>
+<a href="https://mcocchampguides.com/ruby-thursday" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor das Estrelas Star-Lord">
+<summary><span class="portrait bundled p-star-lord" aria-hidden="true">Sd</span><span>Senhor das Estrelas</span></summary>
+<div class="guide"><small>Star-Lord</small>
+<ol>
+<li>Preserve o combo para aumentar o ataque.</li>
+<li>Com a contagem alta, use E2.</li></ol>
+<a href="https://mcocchampguides.com/star-lord" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor das Estrelas (Kitty Pryde) Star-Lord (Kitty Pryde)">
+<summary><span class="portrait" aria-hidden="true">Sd<img alt="" referrerpolicy="no-referrer" src="https://mcocchampguides.com/portraits/star-lord-kitty-pryde.jpg" onerror="this.onerror=()=>this.hidden=true;this.src='https://static.wikia.nocookie.net/marvel-contestofchampions/images/3/3f/Star-Lord_%28Kitty_Pryde%29_portrait.png'"></span><span>Senhor das Estrelas (Kitty Pryde)</span></summary>
+<div class="guide"><small>Star-Lord (Kitty Pryde)</small>
+<ol>
+<li>Alterne as rajadas elementais e entre em fase.</li>
+<li>Aproveite essa preparação para usar E2.</li></ol>
+<a href="https://mcocchampguides.com/star-lord-kitty-pryde" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sentinela Sentinel">
+<summary><span class="portrait bundled p-sentinel" aria-hidden="true">S</span><span>Sentinela</span></summary>
+<div class="guide"><small>Sentinel</small>
+<ol>
+<li>Estimule o adversário a repetir ações e chegue a 100 de Análise.</li>
+<li>Use E1 para controle ou E2 para Incinerar.</li></ol>
+<a href="https://mcocchampguides.com/sentinel" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sentinela Ômega Omega Sentinel">
+<summary><span class="portrait bundled p-omega-sentinel" aria-hidden="true">SÔ</span><span>Sentinela Ômega</span></summary>
+<div class="guide"><small>Omega Sentinel</small>
+<ol>
+<li>Selecione a arma conforme o efeito desejado.</li>
+<li>Acumule e pause as penalidades antes de usar E2.</li></ol>
+<a href="https://mcocchampguides.com/omega-sentinel" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Shocker Shocker">
+<summary><span class="portrait bundled p-shocker" aria-hidden="true">S</span><span>Shocker</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule cargas e use E2 para atordoar.</li>
+<li>Aproveite o atordoamento para carregar o pesado e solte antes que ele acabe.</li></ol>
+<a href="https://mcocchampguides.com/shocker" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Shuri Shuri">
+<summary><span class="portrait bundled p-shuri" aria-hidden="true">S</span><span>Shuri</span></summary>
+<div class="guide">
+<ol>
+<li>Apare para carregar a matriz e use leves e médios para aplicar Choques.</li>
+<li>Use E1 para ganhar Precisões.</li>
+<li>Encaixe pesados para renovar os Choques e converter parte deles em críticos.</li></ol>
+<a href="https://mcocchampguides.com/shuri" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Solvarch Solvarch">
+<summary><span class="portrait bundled p-solvarch" aria-hidden="true">S</span><span>Solvarch</span></summary>
+<div class="guide">
+<ol>
+<li>Absorva energia, inverta o estado e aproveite a Reverberação.</li>
+<li>Em luta longa, complete a sequência com E3.</li></ol>
+<a href="https://mcocchampguides.com/solvarch" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ultron Ultron">
+<summary><span class="portrait bundled p-ultron" aria-hidden="true">U</span><span>Ultron</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Sangramentos e use pesado para reativar os efeitos.</li>
+<li>Em seguida, E2 aproveita a preparação.</li></ol>
+<a href="https://mcocchampguides.com/ultron" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Ultron (Classic) Ultron (Classic)">
+<summary><span class="portrait bundled p-ultron-classic" aria-hidden="true">U(</span><span>Ultron (Classic)</span></summary>
+<div class="guide">
+<ol>
+<li>Use básicos para aplicar Veneno e ganhar Armadura.</li>
+<li>Lance um especial se precisar bloquear a cura.</li></ol>
+<a href="https://mcocchampguides.com/ultron-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Visão Vision">
+<summary><span class="portrait bundled p-vision" aria-hidden="true">V</span><span>Visão</span></summary>
+<div class="guide"><small>Vision</small>
+<ol>
+<li>Espere o adversário ganhar poder e use E2 para queimar a barra dele.</li>
+<li>Repita controlando a distância do E3 adversário.</li></ol>
+<a href="https://mcocchampguides.com/vision" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Visão (Age of Ultron) Vision (Age of Ultron)">
+<summary><span class="portrait bundled p-vision-age-of-ultron" aria-hidden="true">V(</span><span>Visão (Age of Ultron)</span></summary>
+<div class="guide"><small>Vision (Age of Ultron)</small>
+<ol>
+<li>Acumule duas barras enquanto o alvo também junta poder.</li>
+<li>Use E2 para queimá-lo e retome o controle.</li></ol>
+<a href="https://mcocchampguides.com/vision-age-of-ultron" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Visão (Deathless) Vision (Deathless)">
+<summary><span class="portrait bundled p-vision-deathless" aria-hidden="true">V(</span><span>Visão (Deathless)</span></summary>
+<div class="guide"><small>Vision (Deathless)</small>
+<ol>
+<li>Comece pelo E1 para queimar poder.</li>
+<li>Acumule cargas de fase, use a fase para obter Fúria e prepare E3.</li></ol>
+<a href="https://mcocchampguides.com/vision-deathless" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Viv Vision Viv Vision">
+<summary><span class="portrait bundled p-viv-vision" aria-hidden="true">VV</span><span>Viv Vision</span></summary>
+<div class="guide">
+<ol>
+<li>Entre em fase e drene poder.</li>
+<li>Use E2 acertando os toques no momento indicado e emende E1 quando houver energia solar.</li></ol>
+<a href="https://mcocchampguides.com/viv-vision" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Vulture Vulture">
+<summary><span class="portrait bundled p-vulture" aria-hidden="true">V</span><span>Vulture</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o núcleo e encaixe o ataque do raptor.</li>
+<li>Use E2 para ativar o sifão e queimar poder enquanto ataca.</li></ol>
+<a href="https://mcocchampguides.com/vulture" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Warlock Warlock">
+<summary><span class="portrait bundled p-warlock" aria-hidden="true">W</span><span>Warlock</span></summary>
+<div class="guide">
+<ol>
+<li>Faça golpes de contato até aplicar Infecção com 20 cargas.</li>
+<li>Use E3 para explorar a queima de poder ou E2 para dano direto.</li></ol>
+<a href="https://mcocchampguides.com/warlock" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Yondu Yondu">
+<summary><span class="portrait bundled p-yondu" aria-hidden="true">Y</span><span>Yondu</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves para disparar a flecha e causar Rupturas.</li>
+<li>Induza um especial e contra-ataque com E2.</li></ol>
+<a href="https://mcocchampguides.com/yondu" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<section id="mystic" data-class="mystic" style="--tone:#bd93ff"><h2>Mística <small>55</small></h2><div class="grid">
+<details open data-name="Agatha Harkness Agatha Harkness">
+<summary><span class="portrait bundled p-agatha-harkness" aria-hidden="true">AH</span><span>Agatha Harkness</span></summary>
+<div class="guide">
+<ol>
+<li>Comece com E1 e busque uma interceptação.</li>
+<li>Roube poder e encaixe o E2 fortalecido.</li></ol>
+<a href="https://mcocchampguides.com/agatha-harkness" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="America Chavez America Chavez">
+<summary><span class="portrait bundled p-america-chavez" aria-hidden="true">AC</span><span>America Chavez</span></summary>
+<div class="guide">
+<ol>
+<li>Use pesados para abrir dimensões.</li>
+<li>Varie o golpe em que interrompe o pesado e use E2 com as dimensões preparadas.</li></ol>
+<a href="https://mcocchampguides.com/america-chavez" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Blade (Stellar Forged) Blade (Stellar Forged)">
+<summary><span class="portrait bundled p-blade-stellar-forged" aria-hidden="true">B(</span><span>Blade (Stellar Forged)</span></summary>
+<div class="guide">
+<ol>
+<li>Apare para causar Degeneração.</li>
+<li>Use E1 para aplicar Tormento e E2 com as Degenerações ativas.</li></ol>
+<a href="https://mcocchampguides.com/blade-stellar-forged" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Diablo Diablo">
+<summary><span class="portrait bundled p-diablo" aria-hidden="true">D</span><span>Diablo</span></summary>
+<div class="guide">
+<ol>
+<li>Prepare a mistura desejada antes de usar o especial.</li>
+<li>Empilhe Venenos e use E2 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/diablo" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Dormammu Dormammu">
+<summary><span class="portrait bundled p-dormammu" aria-hidden="true">D</span><span>Dormammu</span></summary>
+<div class="guide">
+<ol>
+<li>Vincule a alma com pesado.</li>
+<li>Termine combos em médio para drenar poder e detone o vínculo com outro pesado quando tiver energia escura.</li></ol>
+<a href="https://mcocchampguides.com/dormammu" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Destino Doctor Doom">
+<summary><span class="portrait bundled p-doctor-doom" aria-hidden="true">DD</span><span>Doutor Destino</span></summary>
+<div class="guide"><small>Doctor Doom</small>
+<ol>
+<li>Leve o adversário a mais de duas barras e use E3.</li>
+<li>Na abertura, faça médio–médio, depois leve–leve–leve–médio–médio e E1 para roubar poder.</li>
+<li>Use E2 para Incinerar ou reconstrua E3.</li></ol>
+<a href="https://mcocchampguides.com/doctor-doom" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Estranho Doctor Strange">
+<summary><span class="portrait bundled p-doctor-strange" aria-hidden="true">DE</span><span>Doutor Estranho</span></summary>
+<div class="guide"><small>Doctor Strange</small>
+<ol>
+<li>Anule bônus e acompanhe a bênção ativa.</li>
+<li>Use seu especial quando a bênção favorecer a ação desejada.</li></ol>
+<a href="https://mcocchampguides.com/doctor-strange" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Vodu Doctor Voodoo">
+<summary><span class="portrait bundled p-doctor-voodoo" aria-hidden="true">DV</span><span>Doutor Vodu</span></summary>
+<div class="guide"><small>Doctor Voodoo</small>
+<ol>
+<li>Empilhe Loas e observe a paridade do combo.</li>
+<li>Use E1 para converter Loas em Veneno ou E2 para controle de poder.</li></ol>
+<a href="https://mcocchampguides.com/doctor-voodoo" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Dracula Dracula">
+<summary><span class="portrait bundled p-dracula" aria-hidden="true">D</span><span>Dracula</span></summary>
+<div class="guide">
+<ol>
+<li>Aproveite a Degeneração inicial, fortaleça-a e continue atacando para sustentá-la.</li>
+<li>Use E2 durante essa janela.</li></ol>
+<a href="https://mcocchampguides.com/dracula" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Enchantress Enchantress">
+<summary><span class="portrait bundled p-enchantress" aria-hidden="true">E</span><span>Enchantress</span></summary>
+<div class="guide">
+<ol>
+<li>Roube poder e use E1 para lançar feitiços.</li>
+<li>Gaste os feitiços preparados com E2.</li></ol>
+<a href="https://mcocchampguides.com/enchantress" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Espiral Spiral">
+<summary><span class="portrait bundled p-spiral" aria-hidden="true">E</span><span>Espiral</span></summary>
+<div class="guide"><small>Spiral</small>
+<ol>
+<li>Alterne as ações para gerar Fervor.</li>
+<li>Use E1 para aplicar Rupturas e E2 com a preparação feita.</li></ol>
+<a href="https://mcocchampguides.com/spiral" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fanático Juggernaut">
+<summary><span class="portrait bundled p-juggernaut" aria-hidden="true">F</span><span>Fanático</span></summary>
+<div class="guide"><small>Juggernaut</small>
+<ol>
+<li>Ataque até dez cargas de Não Parável.</li>
+<li>Com o Ímpeto máximo, encaixe E2 para aproveitar a Fúria.</li></ol>
+<a href="https://mcocchampguides.com/juggernaut" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fauce de Ébano Ebony Maw">
+<summary><span class="portrait bundled p-ebony-maw" aria-hidden="true">Fd</span><span>Fauce de Ébano</span></summary>
+<div class="guide"><small>Ebony Maw</small>
+<ol>
+<li>Deixe o Foco gerar Persuasão e ative Língua Negra.</li>
+<li>Use E2 para Degeneração com os efeitos preparados.</li></ol>
+<a href="https://mcocchampguides.com/ebony-maw" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Feiticeira Escarlate (Classic) Scarlet Witch (Classic)">
+<summary><span class="portrait bundled p-scarlet-witch-classic" aria-hidden="true">FE</span><span>Feiticeira Escarlate (Classic)</span></summary>
+<div class="guide"><small>Scarlet Witch (Classic)</small>
+<ol>
+<li>Busque críticos para anular bônus e ativar os efeitos da personagem.</li>
+<li>Use E2 durante uma janela favorável de bônus ofensivos.</li></ol>
+<a href="https://mcocchampguides.com/scarlet-witch-classic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Feiticeira Escarlate (Sigil) Scarlet Witch (Sigil)">
+<summary><span class="portrait bundled p-scarlet-witch-sigil" aria-hidden="true">FE</span><span>Feiticeira Escarlate (Sigil)</span></summary>
+<div class="guide"><small>Scarlet Witch (Sigil)</small>
+<ol>
+<li>Use E1 para gerar Instabilidade.</li>
+<li>Com cinco, encaixe o pesado e siga com E2.</li></ol>
+<a href="https://mcocchampguides.com/scarlet-witch-sigil" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Feiticeira Suprema Sorcerer Supreme">
+<summary><span class="portrait bundled p-sorcerer-supreme" aria-hidden="true">FS</span><span>Feiticeira Suprema</span></summary>
+<div class="guide"><small>Sorcerer Supreme</small>
+<ol>
+<li>Acompanhe a bênção ativa e use especiais para registrar a runa desejada.</li>
+<li>E2 aproveita as runas preparadas.</li></ol>
+<a href="https://mcocchampguides.com/sorcerer-supreme" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Guillotine Guillotine">
+<summary><span class="portrait bundled p-guillotine" aria-hidden="true">G</span><span>Guillotine</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule almas e cause Sangramento.</li>
+<li>Use E2 quando precisar afetar a cura e E3 para aproveitar a preparação em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/guillotine" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Guillotine (Deathless) Guillotine (Deathless)">
+<summary><span class="portrait bundled p-guillotine-deathless" aria-hidden="true">G(</span><span>Guillotine (Deathless)</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule almas e use os críticos para causar Degeneração.</li>
+<li>Use E2 para Espectro e E3 com as almas preparadas.</li></ol>
+<a href="https://mcocchampguides.com/guillotine-deathless" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Absorvente Absorbing Man">
+<summary><span class="portrait bundled p-absorbing-man" aria-hidden="true">H</span><span>Homem-Absorvente</span></summary>
+<div class="guide"><small>Absorbing Man</small>
+<ol>
+<li>Use E1 para Uru ou E2 para Magma conforme o confronto.</li>
+<li>Refine a forma repetindo o especial correspondente e use pesados nas aberturas para sustentar o ciclo.</li></ol>
+<a href="https://mcocchampguides.com/absorbing-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Pavitr Prabhakar) Spider-Man (Pavitr Prabhakar)">
+<summary><span class="portrait bundled p-spider-man-pavitr-prabhakar" aria-hidden="true">H(</span><span>Homem-Aranha (Pavitr Prabhakar)</span></summary>
+<div class="guide"><small>Spider-Man (Pavitr Prabhakar)</small>
+<ol>
+<li>Prenda o alvo com teias e acumule selos.</li>
+<li>Use E2 com os selos ativos.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-pavitr-prabhakar" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Supreme) Spider-Man (Supreme)">
+<summary><span class="portrait bundled p-spider-man-supreme" aria-hidden="true">H(</span><span>Homem-Aranha (Supreme)</span></summary>
+<div class="guide"><small>Spider-Man (Supreme)</small>
+<ol>
+<li>Coloque selos e chegue a 20 para ativar o Totem.</li>
+<li>Use E2 na janela do Totem.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-supreme" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Coisa Man-Thing">
+<summary><span class="portrait bundled p-man-thing" aria-hidden="true">H</span><span>Homem-Coisa</span></summary>
+<div class="guide"><small>Man-Thing</small>
+<ol>
+<li>Gere Agitação e coloque pústulas no adversário.</li>
+<li>Detone-as com pesado ou use E2 para anular os bônus.</li></ol>
+<a href="https://mcocchampguides.com/man-thing" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Dragão Dragon Man">
+<summary><span class="portrait bundled p-dragon-man" aria-hidden="true">H</span><span>Homem-Dragão</span></summary>
+<div class="guide"><small>Dragon Man</small>
+<ol>
+<li>Preserve o ganho de poder e leve o adversário ao canto.</li>
+<li>Use E2 para Fúria e E3 se a luta permitir.</li></ol>
+<a href="https://mcocchampguides.com/dragon-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Isophyne Isophyne">
+<summary><span class="portrait bundled p-isophyne" aria-hidden="true">I</span><span>Isophyne</span></summary>
+<div class="guide">
+<ol>
+<li>Construa Ego e lance E1 quando já tiver mais de duas barras.</li>
+<li>Aproveite a preparação no E2.</li></ol>
+<a href="https://mcocchampguides.com/isophyne" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kindred Kindred">
+<summary><span class="portrait bundled p-kindred" aria-hidden="true">K</span><span>Kindred</span></summary>
+<div class="guide">
+<ol>
+<li>Aumente a Infestação para ativar a aura e provocar o surto.</li>
+<li>Use E1 com os acúmulos preparados.</li></ol>
+<a href="https://mcocchampguides.com/kindred" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Kushala Kushala">
+<summary><span class="portrait bundled p-kushala" aria-hidden="true">K</span><span>Kushala</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves para Incinerar.</li>
+<li>Coloque Farpa da Alma com E2 e use E1 enquanto houver bônus para anular.</li></ol>
+<a href="https://mcocchampguides.com/kushala" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Lobisomem Werewolf By Night">
+<summary><span class="portrait bundled p-werewolf-by-night" aria-hidden="true">L</span><span>Lobisomem</span></summary>
+<div class="guide"><small>Werewolf By Night</small>
+<ol>
+<li>Aplique Rupturas e uive para ganhar cargas.</li>
+<li>Com dez, ative a Maldição e use E2.</li></ol>
+<a href="https://mcocchampguides.com/werewolf-by-night" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Loki Loki">
+<summary><span class="portrait bundled p-loki" aria-hidden="true">L</span><span>Loki</span></summary>
+<div class="guide">
+<ol>
+<li>Use E3 para amaldiçoar e roubar bônus.</li>
+<li>Durante a maldição, encaixe pesados críticos e use E2.</li></ol>
+<a href="https://mcocchampguides.com/loki" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Longshot Longshot">
+<summary><span class="portrait bundled p-longshot" aria-hidden="true">L</span><span>Longshot</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Carma Bom e prepare Coração Puro com o pesado.</li>
+<li>Use E2 quando o inimigo tiver bônus ou Carma Ruim para detonar.</li></ol>
+<a href="https://mcocchampguides.com/longshot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Madelyne Pryor Madelyne Pryor">
+<summary><span class="portrait bundled p-madelyne-pryor" aria-hidden="true">MP</span><span>Madelyne Pryor</span></summary>
+<div class="guide">
+<ol>
+<li>Coloque o fosso com E2.</li>
+<li>Induza um pesado dentro da área para acumular Miséria e provocar Degeneração.</li></ol>
+<a href="https://mcocchampguides.com/madelyne-pryor" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Magik Magik">
+<summary><span class="portrait bundled p-magik" aria-hidden="true">M</span><span>Magik</span></summary>
+<div class="guide">
+<ol>
+<li>Complete uma barra para abrir o Limbo.</li>
+<li>Carregue o pesado para prolongá-lo, use E1 para converter Fúrias em Degenerações e E2 para multiplicá-las.</li></ol>
+<a href="https://mcocchampguides.com/magik" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mangog Mangog">
+<summary><span class="portrait bundled p-mangog" aria-hidden="true">M</span><span>Mangog</span></summary>
+<div class="guide">
+<ol>
+<li>Junte dez cargas de Ódio.</li>
+<li>Em Fúria, use E2 para atordoar e aproveite para carregar o pesado.</li></ol>
+<a href="https://mcocchampguides.com/mangog" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mephisto Mephisto">
+<summary><span class="portrait bundled p-mephisto" aria-hidden="true">M</span><span>Mephisto</span></summary>
+<div class="guide">
+<ol>
+<li>Aproveite o aprisionamento inicial e use E2 para a aura.</li>
+<li>Use E1 para renovar o controle ou E3 para drenar poder.</li></ol>
+<a href="https://mcocchampguides.com/mephisto" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mojo Mojo">
+<summary><span class="portrait bundled p-mojo" aria-hidden="true">M</span><span>Mojo</span></summary>
+<div class="guide">
+<ol>
+<li>Cumpra os comandos de Mojo para abrir o Campo Antivida.</li>
+<li>Use E2 durante o campo para intensificar a Degeneração.</li></ol>
+<a href="https://mcocchampguides.com/mojo" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mordo Mordo">
+<summary><span class="portrait bundled p-mordo" aria-hidden="true">M</span><span>Mordo</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado para ganhar Fúrias.</li>
+<li>Use E2 contra adversários com bônus para aplicar Farpa da Alma.</li></ol>
+<a href="https://mcocchampguides.com/mordo" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Morningstar Morningstar">
+<summary><span class="portrait bundled p-morningstar" aria-hidden="true">M</span><span>Morningstar</span></summary>
+<div class="guide">
+<ol>
+<li>Capture almas com E3 e leve-as para as próximas lutas.</li>
+<li>Com a preparação alta, use E2 contra alvos com muitos bônus.</li></ol>
+<a href="https://mcocchampguides.com/morningstar" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Motoqueiro Fantasma Ghost Rider">
+<summary><span class="portrait bundled p-ghost-rider" aria-hidden="true">MF</span><span>Motoqueiro Fantasma</span></summary>
+<div class="guide"><small>Ghost Rider</small>
+<ol>
+<li>Ative julgamentos diferentes antes de repetir uma ação.</li>
+<li>Use E1 para Incinerar e E2 para o Olhar de Penitência.</li></ol>
+<a href="https://mcocchampguides.com/ghost-rider" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Motoqueiro Fantasma (Robbie Reyes) Ghost Rider (Robbie Reyes)">
+<summary><span class="portrait bundled p-ghost-rider-robbie-reyes" aria-hidden="true">MF</span><span>Motoqueiro Fantasma (Robbie Reyes)</span></summary>
+<div class="guide"><small>Ghost Rider (Robbie Reyes)</small>
+<ol>
+<li>Gere velocidade e troque as marchas.</li>
+<li>Use E2 na marcha preparada para aplicar Farpa da Alma.</li></ol>
+<a href="https://mcocchampguides.com/ghost-rider-robbie-reyes" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Nico Minoru Nico Minoru">
+<summary><span class="portrait bundled p-nico-minoru" aria-hidden="true">NM</span><span>Nico Minoru</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Adrenalina e use E2 para envenenar.</li>
+<li>Faça E1 enquanto o Veneno estiver ativo e recomece.</li></ol>
+<a href="https://mcocchampguides.com/nico-minoru" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Capuz The Hood">
+<summary><span class="portrait bundled p-the-hood" aria-hidden="true">OC</span><span>O Capuz</span></summary>
+<div class="guide"><small>The Hood</small>
+<ol>
+<li>Entre em invisibilidade, acumule feitiços e use E2 para selar o destino do alvo.</li>
+<li>Detone os acúmulos com pesado.</li></ol>
+<a href="https://mcocchampguides.com/the-hood" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Destruidor The Destroyer">
+<summary><span class="portrait bundled p-the-destroyer" aria-hidden="true">OD</span><span>O Destruidor</span></summary>
+<div class="guide"><small>The Destroyer</small>
+<ol>
+<li>Acumule cargas e use E1.</li>
+<li>Ao chegar a 100, aproveite o ganho de poder para fazer E3 e depois E2.</li></ol>
+<a href="https://mcocchampguides.com/the-destroyer" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Punho de Ferro Iron Fist">
+<summary><span class="portrait bundled p-iron-fist" aria-hidden="true">Pd</span><span>Punho de Ferro</span></summary>
+<div class="guide"><small>Iron Fist</small>
+<ol>
+<li>Faça combos para empilhar Quebras de Armadura.</li>
+<li>Use pesado para anular bônus e E2 contra a defesa reduzida.</li></ol>
+<a href="https://mcocchampguides.com/iron-fist" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Punho de Ferro (Immortal) Iron Fist (Immortal)">
+<summary><span class="portrait bundled p-iron-fist-immortal" aria-hidden="true">Pd</span><span>Punho de Ferro (Immortal)</span></summary>
+<div class="guide"><small>Iron Fist (Immortal)</small>
+<ol>
+<li>Construa Precisão com combos.</li>
+<li>Os críticos abrem a armadura, preparando o E2.</li></ol>
+<a href="https://mcocchampguides.com/iron-fist-immortal" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Purgatório Purgatory">
+<summary><span class="portrait bundled p-purgatory" aria-hidden="true">P</span><span>Purgatório</span></summary>
+<div class="guide"><small>Purgatory</small>
+<ol>
+<li>Construa Sede de Sangue até entrar em Fúria.</li>
+<li>Use E2 durante a janela não bloqueável.</li></ol>
+<a href="https://mcocchampguides.com/purgatory" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rintrah Rintrah">
+<summary><span class="portrait bundled p-rintrah" aria-hidden="true">R</span><span>Rintrah</span></summary>
+<div class="guide">
+<ol>
+<li>Mantenha o adversário perto do canto, junte cargas e empilhe Rupturas.</li>
+<li>Use E2 com o alvo enraizado e vários acúmulos.</li></ol>
+<a href="https://mcocchampguides.com/rintrah" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sasquatch Sasquatch">
+<summary><span class="portrait bundled p-sasquatch" aria-hidden="true">S</span><span>Sasquatch</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Raiva e Rupturas.</li>
+<li>Renove-as com E1 e guarde E2 para a Ira de Tanaraq.</li></ol>
+<a href="https://mcocchampguides.com/sasquatch" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Shathra Shathra">
+<summary><span class="portrait bundled p-shathra" aria-hidden="true">S</span><span>Shathra</span></summary>
+<div class="guide">
+<ol>
+<li>Deposite ovos e provoque a eclosão das vespas.</li>
+<li>Aproveite o roubo de poder para chegar ao E2.</li></ol>
+<a href="https://mcocchampguides.com/shathra" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Simbionte Supremo Symbiote Supreme">
+<summary><span class="portrait bundled p-symbiote-supreme" aria-hidden="true">SS</span><span>Simbionte Supremo</span></summary>
+<div class="guide"><small>Symbiote Supreme</small>
+<ol>
+<li>Aproveite os bônus inimigos para acumular potencial genético.</li>
+<li>Use E3 para reunir as três bênçãos e pressione durante essa janela.</li></ol>
+<a href="https://mcocchampguides.com/symbiote-supreme" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Thor (Jane Foster) Thor (Jane Foster)">
+<summary><span class="portrait bundled p-thor-jane-foster" aria-hidden="true">T(</span><span>Thor (Jane Foster)</span></summary>
+<div class="guide">
+<ol>
+<li>Empilhe Choques e use E1 para obter Fervor.</li>
+<li>Use E2 enquanto os efeitos estiverem ativos.</li></ol>
+<a href="https://mcocchampguides.com/thor-jane-foster" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tigra Tigra">
+<summary><span class="portrait bundled p-tigra" aria-hidden="true">T</span><span>Tigra</span></summary>
+<div class="guide">
+<ol>
+<li>Use E1 para ativar os sentidos.</li>
+<li>Faça o especial inimigo errar enquanto carrega o pesado e cancele no E2 após criar a abertura.</li></ol>
+<a href="https://mcocchampguides.com/tigra" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tigre Branco White Tiger">
+<summary><span class="portrait bundled p-white-tiger" aria-hidden="true">TB</span><span>Tigre Branco</span></summary>
+<div class="guide"><small>White Tiger</small>
+<ol>
+<li>Aproveite o poder ganho pelo defensor para alimentar seus especiais.</li>
+<li>Comece por E1 e encadeie E2 ou E3 conforme a duração da luta.</li></ol>
+<a href="https://mcocchampguides.com/white-tiger" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Unstoppable Colossus Unstoppable Colossus">
+<summary><span class="portrait bundled p-unstoppable-colossus" aria-hidden="true">UC</span><span>Unstoppable Colossus</span></summary>
+<div class="guide">
+<ol>
+<li>Faça combos para acumular Fúria e Armadura.</li>
+<li>Use E3 com os bônus preparados.</li></ol>
+<a href="https://mcocchampguides.com/unstoppable-colossus" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Viúva Negra (Claire Voyant) Black Widow (Claire Voyant)">
+<summary><span class="portrait bundled p-black-widow-claire-voyant" aria-hidden="true">VN</span><span>Viúva Negra (Claire Voyant)</span></summary>
+<div class="guide"><small>Black Widow (Claire Voyant)</small>
+<ol>
+<li>Escolha a maldição pelo quarto leve do combo.</li>
+<li>Use E2 em Sangue para curar, em Praga para controlar poder ou em Fogo para dano.</li></ol>
+<a href="https://mcocchampguides.com/black-widow-claire-voyant" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wiccan Wiccan">
+<summary><span class="portrait bundled p-wiccan" aria-hidden="true">W</span><span>Wiccan</span></summary>
+<div class="guide">
+<ol>
+<li>Alterne os finalizadores para lançar os feitiços.</li>
+<li>Neutralize com aparadas e use E2 para criar Plasma antes de preparar E3.</li></ol>
+<a href="https://mcocchampguides.com/wiccan" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wong Wong">
+<summary><span class="portrait bundled p-wong" aria-hidden="true">W</span><span>Wong</span></summary>
+<div class="guide">
+<ol>
+<li>Cicle os feitiços e acumule energia.</li>
+<li>Use o pesado para ganhar poder e feche o ciclo com E3.</li></ol>
+<a href="https://mcocchampguides.com/wong" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<section id="science" data-class="science" style="--tone:#8cda95"><h2>Científica <small>60</small></h2><div class="grid">
+<details open data-name="Abominação Abomination">
+<summary><span class="portrait bundled p-abomination" aria-hidden="true">A</span><span>Abominação</span></summary>
+<div class="guide"><small>Abomination</small>
+<ol>
+<li>Faça combos para ativar Fúria.</li>
+<li>Explore o Veneno contra alvos vulneráveis, conforme as habilidades e a assinatura disponíveis.</li></ol>
+<a href="https://mcocchampguides.com/abomination" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Abominação Imortal Immortal Abomination">
+<summary><span class="portrait bundled p-immortal-abomination" aria-hidden="true">AI</span><span>Abominação Imortal</span></summary>
+<div class="guide"><small>Immortal Abomination</small>
+<ol>
+<li>Acumule Venenos em si mesmo para ativar a Aura Tóxica.</li>
+<li>Encoste no alvo e empilhe Venenos nele até provocar Queimadura Ácida.</li></ol>
+<a href="https://mcocchampguides.com/immortal-abomination" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Alto Evolucionário High Evolutionary">
+<summary><span class="portrait bundled p-high-evolutionary" aria-hidden="true">AE</span><span>Alto Evolucionário</span></summary>
+<div class="guide"><small>High Evolutionary</small>
+<ol>
+<li>Acumule cargas aplicando penalidades.</li>
+<li>Abra o campo com E2 e use E1 para detonar enquanto ele estiver ativo.</li></ol>
+<a href="https://mcocchampguides.com/high-evolutionary" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Anti-Venom Anti-Venom">
+<summary><span class="portrait bundled p-anti-venom" aria-hidden="true">A</span><span>Anti-Venom</span></summary>
+<div class="guide">
+<ol>
+<li>Construa Memória Genética com os finalizadores de combo.</li>
+<li>Use E2 para converter a preparação em Fúria.</li></ol>
+<a href="https://mcocchampguides.com/anti-venom" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Blue Marvel Blue Marvel">
+<summary><span class="portrait bundled p-blue-marvel" aria-hidden="true">BM</span><span>Blue Marvel</span></summary>
+<div class="guide">
+<ol>
+<li>Aplique penalidades para ganhar cargas.</li>
+<li>Acerte a liberação estável e encaixe E2 com as cargas preparadas.</li></ol>
+<a href="https://mcocchampguides.com/blue-marvel" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitão América Captain America">
+<summary><span class="portrait bundled p-captain-america" aria-hidden="true">CA</span><span>Capitão América</span></summary>
+<div class="guide"><small>Captain America</small>
+<ol>
+<li>Priorize bloqueios bem cronometrados para aplicar Fadiga.</li>
+<li>Use os especiais para abrir janelas de atordoamento.</li></ol>
+<a href="https://mcocchampguides.com/captain-america" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitão América (IW) Captain America (IW)">
+<summary><span class="portrait bundled p-captain-america-iw" aria-hidden="true">CA</span><span>Capitão América (IW)</span></summary>
+<div class="guide"><small>Captain America (IW)</small>
+<ol>
+<li>Apare até obter cinco cargas cinéticas.</li>
+<li>Carregue o pesado e cancele no E2 para aproveitar a Fúria e as cargas.</li></ol>
+<a href="https://mcocchampguides.com/captain-america-iw" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Capitão América (WWII) Captain America (WWII)">
+<summary><span class="portrait bundled p-captain-america-wwii" aria-hidden="true">CA</span><span>Capitão América (WWII)</span></summary>
+<div class="guide"><small>Captain America (WWII)</small>
+<ol>
+<li>Apare para abrir o combo.</li>
+<li>E1 ajuda a atordoar e E2 aplica Sangramento contra alvos vulneráveis.</li></ol>
+<a href="https://mcocchampguides.com/captain-america-wwii" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Cassie Lang Cassie Lang">
+<summary><span class="portrait bundled p-cassie-lang" aria-hidden="true">CL</span><span>Cassie Lang</span></summary>
+<div class="guide">
+<ol>
+<li>Carregue o pesado para diminuir de tamanho em uma abertura segura.</li>
+<li>Empilhe Ferrões de Poder e induza o defensor a soltar especial.</li></ol>
+<a href="https://mcocchampguides.com/cassie-lang" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Coisa Thing">
+<summary><span class="portrait bundled p-thing" aria-hidden="true">C</span><span>Coisa</span></summary>
+<div class="guide"><small>Thing</small>
+<ol>
+<li>Acumule rochas aparando ou recebendo golpes.</li>
+<li>Com pelo menos 15, use um especial para aproveitar a preparação.</li></ol>
+<a href="https://mcocchampguides.com/thing" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Coisa (Victorious) Thing (Victorious)">
+<summary><span class="portrait bundled p-thing-victorious" aria-hidden="true">C(</span><span>Coisa (Victorious)</span></summary>
+<div class="guide"><small>Thing (Victorious)</small>
+<ol>
+<li>Acumule 15 cargas durante as trocas.</li>
+<li>Aproveite o Não Parável para pressionar e causar Fragilidade.</li></ol>
+<a href="https://mcocchampguides.com/thing-victorious" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Conde Nefaria Count Nefaria">
+<summary><span class="portrait bundled p-count-nefaria" aria-hidden="true">CN</span><span>Conde Nefaria</span></summary>
+<div class="guide"><small>Count Nefaria</small>
+<ol>
+<li>Apare e acumule recursos até entrar em Sobrecarga.</li>
+<li>Aproveite a janela de absorção antes de gastar o especial.</li></ol>
+<a href="https://mcocchampguides.com/count-nefaria" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Doutor Destino (Doomsday) Doctor Doom (Doomsday)">
+<summary><span class="portrait" aria-hidden="true">DD<img alt="" referrerpolicy="no-referrer" src="https://mcocchampguides.com/portraits/doctor-doom-doomsday.jpg" onerror="this.onerror=()=>this.hidden=true;this.src='https://static.wikia.nocookie.net/marvel-contestofchampions/images/f/f0/Doctor_Doom_%28Doomsday%29_portrait.png'"></span><span>Doutor Destino (Doomsday)</span></summary>
+<div class="guide"><small>Doctor Doom (Doomsday)</small>
+<ol>
+<li>Em luta longa, abra com E3 para ampliar a aura.</li>
+<li>Use E1 quando o adversário tiver bastante poder e E2 para Dissolução de Poder.</li>
+<li>Repita E1 e E2 durante a janela.</li></ol>
+<a href="https://mcocchampguides.com/doctor-doom-doomsday" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Duende Verde (Stellar Forged) Green Goblin (Stellar Forged)">
+<summary><span class="portrait bundled p-green-goblin-stellar-forged" aria-hidden="true">DV</span><span>Duende Verde (Stellar Forged)</span></summary>
+<div class="guide"><small>Green Goblin (Stellar Forged)</small>
+<ol>
+<li>Aplique vários tipos diferentes de penalidade.</li>
+<li>Use E2 com a maior variedade ativa para aproveitar as Incinerações.</li></ol>
+<a href="https://mcocchampguides.com/green-goblin-stellar-forged" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Electro Electro">
+<summary><span class="portrait bundled p-electro" aria-hidden="true">E</span><span>Electro</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule poder e use o especial para buscar atordoamento.</li>
+<li>Aproveite a abertura para atacar e reconstruir poder.</li></ol>
+<a href="https://mcocchampguides.com/electro" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Escorpião Scorpion">
+<summary><span class="portrait bundled p-scorpion" aria-hidden="true">E</span><span>Escorpião</span></summary>
+<div class="guide"><small>Scorpion</small>
+<ol>
+<li>Escolha o tipo de ferrão antes da luta.</li>
+<li>Empilhe ferrões com médios, provoque um especial e aproveite a explosão.</li></ol>
+<a href="https://mcocchampguides.com/scorpion" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Falcão (Torres) Falcon (Torres)">
+<summary><span class="portrait bundled p-falcon-torres" aria-hidden="true">F(</span><span>Falcão (Torres)</span></summary>
+<div class="guide"><small>Falcon (Torres)</small>
+<ol>
+<li>Aplique Lentidão e Trauma.</li>
+<li>Ao atingir dez de Velocidade, pressione durante o estado de desempenho máximo.</li></ol>
+<a href="https://mcocchampguides.com/falcon-torres" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Fóton Photon">
+<summary><span class="portrait bundled p-photon" aria-hidden="true">F</span><span>Fóton</span></summary>
+<div class="guide"><small>Photon</small>
+<ol>
+<li>Aumente as cargas eletromagnéticas até entrar na Forma de Luz Pura.</li>
+<li>Lance E1 durante essa janela.</li></ol>
+<a href="https://mcocchampguides.com/photon" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Guardião Vermelho Red Guardian">
+<summary><span class="portrait bundled p-red-guardian" aria-hidden="true">GV</span><span>Guardião Vermelho</span></summary>
+<div class="guide"><small>Red Guardian</small>
+<ol>
+<li>Use E1 para Lentidão e E2 para Fratura.</li>
+<li>Continue atacando durante o Trauma para causar dano extra.</li></ol>
+<a href="https://mcocchampguides.com/red-guardian" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Gwen-Aranha Spider-Gwen">
+<summary><span class="portrait bundled p-spider-gwen" aria-hidden="true">G</span><span>Gwen-Aranha</span></summary>
+<div class="guide"><small>Spider-Gwen</small>
+<ol>
+<li>Construa Sentido Aranha.</li>
+<li>Use E1 para preparar a armadilha, pesado para Lentidão e E3 para a fase ofensiva em luta longa.</li></ol>
+<a href="https://mcocchampguides.com/spider-gwen" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (Miles) Spider-Man (Miles)">
+<summary><span class="portrait bundled p-spider-man-miles" aria-hidden="true">H(</span><span>Homem-Aranha (Miles)</span></summary>
+<div class="guide"><small>Spider-Man (Miles)</small>
+<ol>
+<li>Complete os desafios durante os combos para ativar a camuflagem.</li>
+<li>Encaixe E2 com a preparação feita para aplicar Choque.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-miles" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Aranha (OG) Spider-Man (OG)">
+<summary><span class="portrait bundled p-spider-man-og" aria-hidden="true">H(</span><span>Homem-Aranha (OG)</span></summary>
+<div class="guide"><small>Spider-Man (OG)</small>
+<ol>
+<li>Use E1 para provocar e prender o alvo com teias.</li>
+<li>Com as penalidades acumuladas, encaixe E2.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-og" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Areia Sandman">
+<summary><span class="portrait bundled p-sandman" aria-hidden="true">H</span><span>Homem-Areia</span></summary>
+<div class="guide"><small>Sandman</small>
+<ol>
+<li>Construa Resistência até entrar no estado Instável.</li>
+<li>Enraíze o adversário e ataque na janela de explosão.</li></ol>
+<a href="https://mcocchampguides.com/sandman" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Homem-Formiga Ant-Man">
+<summary><span class="portrait bundled p-ant-man" aria-hidden="true">H</span><span>Homem-Formiga</span></summary>
+<div class="guide"><small>Ant-Man</small>
+<ol>
+<li>Use E1 para preparar partículas Pym e Ferrões de Poder.</li>
+<li>Depois use E2 para aplicar Veneno.</li></ol>
+<a href="https://mcocchampguides.com/ant-man" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulk Hulk">
+<summary><span class="portrait bundled p-hulk" aria-hidden="true">H</span><span>Hulk</span></summary>
+<div class="guide">
+<ol>
+<li>Faça combos para acumular Fúrias.</li>
+<li>Ao entrar em Ira Gama, repita E1 antes do fim de cada atordoamento.</li></ol>
+<a href="https://mcocchampguides.com/hulk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulk (Ragnarok) Hulk (Ragnarok)">
+<summary><span class="portrait bundled p-hulk-ragnarok" aria-hidden="true">H(</span><span>Hulk (Ragnarok)</span></summary>
+<div class="guide">
+<ol>
+<li>Acompanhe o ânimo da multidão e aproveite os golpes de Esmagar.</li>
+<li>Com o medidor cheio, pressione durante toda a janela.</li></ol>
+<a href="https://mcocchampguides.com/hulk-ragnarok" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulk Imortal Immortal Hulk">
+<summary><span class="portrait bundled p-immortal-hulk" aria-hidden="true">HI</span><span>Hulk Imortal</span></summary>
+<div class="guide"><small>Immortal Hulk</small>
+<ol>
+<li>Encadeie médios para ganhar Raiva.</li>
+<li>Construa energia gama antes da Imortalidade para recuperar mais vida ao sair dela.</li></ol>
+<a href="https://mcocchampguides.com/immortal-hulk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Hulk Vermelho Red Hulk">
+<summary><span class="portrait bundled p-red-hulk" aria-hidden="true">HV</span><span>Hulk Vermelho</span></summary>
+<div class="guide"><small>Red Hulk</small>
+<ol>
+<li>Acumule Calor, inclusive com E1 ou ao absorver energia.</li>
+<li>Com várias cargas, os básicos ganham dano adicional.</li></ol>
+<a href="https://mcocchampguides.com/red-hulk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Jaqueta Amarela Yellowjacket">
+<summary><span class="portrait bundled p-yellowjacket" aria-hidden="true">JA</span><span>Jaqueta Amarela</span></summary>
+<div class="guide"><small>Yellowjacket</small>
+<ol>
+<li>Carregue o núcleo, aplique Ferrões de Poder e provoque especiais.</li>
+<li>Continue até a Sobrecarga do núcleo.</li></ol>
+<a href="https://mcocchampguides.com/yellowjacket" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Jessica Jones Jessica Jones">
+<summary><span class="portrait bundled p-jessica-jones" aria-hidden="true">JJ</span><span>Jessica Jones</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule investigações e use E1 para lançar objetos.</li>
+<li>Guarde E2 para aproveitar as Fúrias com a investigação adiantada.</li></ol>
+<a href="https://mcocchampguides.com/jessica-jones" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Joe Fixit Joe Fixit">
+<summary><span class="portrait bundled p-joe-fixit" aria-hidden="true">JF</span><span>Joe Fixit</span></summary>
+<div class="guide">
+<ol>
+<li>Forme a mão de cartas com seus finalizadores.</li>
+<li>Use o especial com a combinação ativa que favorece Sangramento e repita.</li></ol>
+<a href="https://mcocchampguides.com/joe-fixit" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Lagarto Lizard">
+<summary><span class="portrait bundled p-lizard" aria-hidden="true">L</span><span>Lagarto</span></summary>
+<div class="guide"><small>Lizard</small>
+<ol>
+<li>Use E1 para ganhar Fervor, acumule Rupturas e induza um especial.</li>
+<li>Contra-ataque com E2.</li></ol>
+<a href="https://mcocchampguides.com/lizard" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Luke Cage Luke Cage">
+<summary><span class="portrait bundled p-luke-cage" aria-hidden="true">LC</span><span>Luke Cage</span></summary>
+<div class="guide">
+<ol>
+<li>Use leves para acumular Exaustão e E2 para convertê-la em Concussão.</li>
+<li>E1 pode prolongar a ofensiva com atordoamentos.</li></ol>
+<a href="https://mcocchampguides.com/luke-cage" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="M.O.D.O.K. M.O.D.O.K.">
+<summary><span class="portrait bundled p-m-o-d-o-k" aria-hidden="true">M</span><span>M.O.D.O.K.</span></summary>
+<div class="guide">
+<ol>
+<li>Aproveite o campo de força para encontrar a abertura.</li>
+<li>E2 causa Sangramento e o pesado aplica Incineração.</li></ol>
+<a href="https://mcocchampguides.com/m-o-d-o-k" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mancha Spot">
+<summary><span class="portrait bundled p-spot" aria-hidden="true">M</span><span>Mancha</span></summary>
+<div class="guide"><small>Spot</small>
+<ol>
+<li>Gere portais com o bloqueio e entre em Intocável.</li>
+<li>Faça o adversário errar, empilhe Rupturas e use E2.</li></ol>
+<a href="https://mcocchampguides.com/spot" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mercúrio Quicksilver">
+<summary><span class="portrait bundled p-quicksilver" aria-hidden="true">M</span><span>Mercúrio</span></summary>
+<div class="guide"><small>Quicksilver</small>
+<ol>
+<li>Construa Impulso e acumule Chicote no alvo.</li>
+<li>Entre em Velocidade Terminal e use E2 antes de detonar os acúmulos.</li></ol>
+<a href="https://mcocchampguides.com/quicksilver" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Morbius Morbius">
+<summary><span class="portrait bundled p-morbius" aria-hidden="true">M</span><span>Morbius</span></summary>
+<div class="guide">
+<ol>
+<li>Use o deslize para abrir a ofensiva e empilhe Sangramentos.</li>
+<li>Use E2 com os efeitos preparados e aproveite a Petrificação contra cura.</li></ol>
+<a href="https://mcocchampguides.com/morbius" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mulher Invisível Invisible Woman">
+<summary><span class="portrait bundled p-invisible-woman" aria-hidden="true">MI</span><span>Mulher Invisível</span></summary>
+<div class="guide"><small>Invisible Woman</small>
+<ol>
+<li>Esquive para entrar em invisibilidade.</li>
+<li>Ataque sem perder o campo e acumule Fragilidade antes de gastar o especial.</li></ol>
+<a href="https://mcocchampguides.com/invisible-woman" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mulher Invisível (Victorious) Invisible Woman (Victorious)">
+<summary><span class="portrait bundled p-invisible-woman-victorious" aria-hidden="true">MI</span><span>Mulher Invisível (Victorious)</span></summary>
+<div class="guide"><small>Invisible Woman (Victorious)</small>
+<ol>
+<li>Apare para preparar Trauma.</li>
+<li>Aproveite uma abertura para carregar o pesado e descarregar o dano.</li></ol>
+<a href="https://mcocchampguides.com/invisible-woman-victorious" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mulher-Aranha Spider-Woman">
+<summary><span class="portrait bundled p-spider-woman" aria-hidden="true">M</span><span>Mulher-Aranha</span></summary>
+<div class="guide"><small>Spider-Woman</small>
+<ol>
+<li>Acumule Fúrias e use E2 para ativar Retribuição.</li>
+<li>Depois, E1 aplica Ferrões de Poder.</li></ol>
+<a href="https://mcocchampguides.com/spider-woman" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mulher-Hulk She-Hulk">
+<summary><span class="portrait bundled p-she-hulk" aria-hidden="true">M</span><span>Mulher-Hulk</span></summary>
+<div class="guide"><small>She-Hulk</small>
+<ol>
+<li>Interrompa a ofensiva inimiga com pesados para gerar Fúrias.</li>
+<li>Induza especiais para conservá-las e use E2 quando precisar de Petrificação.</li></ol>
+<a href="https://mcocchampguides.com/she-hulk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Mulher-Hulk (Imortal) Deathless She-Hulk">
+<summary><span class="portrait bundled p-deathless-she-hulk" aria-hidden="true">M(</span><span>Mulher-Hulk (Imortal)</span></summary>
+<div class="guide"><small>Deathless She-Hulk</small>
+<ol>
+<li>Empilhe Trauma e induza especiais para renovar os efeitos.</li>
+<li>Continue atacando enquanto os Traumas estiverem ativos.</li></ol>
+<a href="https://mcocchampguides.com/deathless-she-hulk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Líder The Leader">
+<summary><span class="portrait bundled p-the-leader" aria-hidden="true">OL</span><span>O Líder</span></summary>
+<div class="guide"><small>The Leader</small>
+<ol>
+<li>Acumule penalidades e carregue a energia gama.</li>
+<li>Abra a Porta Verde e mantenha o defensor na área.</li></ol>
+<a href="https://mcocchampguides.com/the-leader" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="O Supervisor The Overseer">
+<summary><span class="portrait bundled p-the-overseer" aria-hidden="true">OS</span><span>O Supervisor</span></summary>
+<div class="guide"><small>The Overseer</small>
+<ol>
+<li>Deixe o defensor gastar poder para ganhar gama.</li>
+<li>Ative o Modo Cósmico e pressione durante as explosões de Fúria.</li></ol>
+<a href="https://mcocchampguides.com/the-overseer" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Porco-Aranha Spider-Ham">
+<summary><span class="portrait bundled p-spider-ham" aria-hidden="true">P</span><span>Porco-Aranha</span></summary>
+<div class="guide"><small>Spider-Ham</small>
+<ol>
+<li>Use médios para plantar bombas.</li>
+<li>E1 pausa os cronômetros.</li>
+<li>Deixe o adversário usar um especial enquanto as bombas estão ativas.</li></ol>
+<a href="https://mcocchampguides.com/spider-ham" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Punk-Aranha Spider-Punk">
+<summary><span class="portrait bundled p-spider-punk" aria-hidden="true">P</span><span>Punk-Aranha</span></summary>
+<div class="guide"><small>Spider-Punk</small>
+<ol>
+<li>Anime a multidão, intercepte e use E2 para aplicar Rupturas.</li>
+<li>Em seguida, E1 aproveita os acúmulos.</li></ol>
+<a href="https://mcocchampguides.com/spider-punk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Rinoceronte Rhino">
+<summary><span class="portrait bundled p-rhino" aria-hidden="true">R</span><span>Rinoceronte</span></summary>
+<div class="guide"><small>Rhino</small>
+<ol>
+<li>Avance para ativar a investida.</li>
+<li>Use a janela de Fúria e resistência para manter pressão e acumular Trauma.</li></ol>
+<a href="https://mcocchampguides.com/rhino" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor Fantástico Mister Fantastic">
+<summary><span class="portrait bundled p-mister-fantastic" aria-hidden="true">SF</span><span>Senhor Fantástico</span></summary>
+<div class="guide"><small>Mister Fantastic</small>
+<ol>
+<li>Ative os pré-combates, induza os especiais desejados e renove as penalidades com pesado.</li>
+<li>E2 reforça a preparação e E3 serve para luta longa.</li></ol>
+<a href="https://mcocchampguides.com/mister-fantastic" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor Fantástico (Victorious) Mister Fantastic (Victorious)">
+<summary><span class="portrait bundled p-mister-fantastic-victorious" aria-hidden="true">SF</span><span>Senhor Fantástico (Victorious)</span></summary>
+<div class="guide"><small>Mister Fantastic (Victorious)</small>
+<ol>
+<li>Use médios para aplicar Choque e encaixe pesados para atordoar.</li>
+<li>Mantenha o alvo sob pressão e aproveite a Fúria.</li></ol>
+<a href="https://mcocchampguides.com/mister-fantastic-victorious" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Senhor Negativo Mister Negative">
+<summary><span class="portrait bundled p-mister-negative" aria-hidden="true">SN</span><span>Senhor Negativo</span></summary>
+<div class="guide"><small>Mister Negative</small>
+<ol>
+<li>Gere Energia Clara com aparadas.</li>
+<li>Converta-a em Energia Escura com o pesado e use E2 para aplicar Degeneração.</li></ol>
+<a href="https://mcocchampguides.com/mister-negative" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Sentinela (Sentry) Sentry">
+<summary><span class="portrait bundled p-sentry" aria-hidden="true">S(</span><span>Sentinela (Sentry)</span></summary>
+<div class="guide"><small>Sentry</small>
+<ol>
+<li>Aplique penalidades, acumule defesa e converta os recursos ao alternar as formas.</li>
+<li>Aproveite a janela de Distorção.</li></ol>
+<a href="https://mcocchampguides.com/sentry" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Spider-Man 2099 Spider-Man 2099">
+<summary><span class="portrait bundled p-spider-man-2099" aria-hidden="true">S2</span><span>Spider-Man 2099</span></summary>
+<div class="guide">
+<ol>
+<li>Acumule Rupturas e estenda sua duração mantendo os gatilhos de pausa.</li>
+<li>Use E2 com várias Rupturas ativas.</li></ol>
+<a href="https://mcocchampguides.com/spider-man-2099" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Teia de Seda Silk">
+<summary><span class="portrait bundled p-silk" aria-hidden="true">Td</span><span>Teia de Seda</span></summary>
+<div class="guide"><small>Silk</small>
+<ol>
+<li>Emende um pesado depois dos golpes básicos para acumular Vulnerabilidade Física.</li>
+<li>Cancele o primeiro golpe do pesado no E2 com os efeitos ativos.</li></ol>
+<a href="https://mcocchampguides.com/silk" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Titania Titania">
+<summary><span class="portrait bundled p-titania" aria-hidden="true">T</span><span>Titania</span></summary>
+<div class="guide">
+<ol>
+<li>Empilhe penalidades e Fúrias.</li>
+<li>Ative o Haymaker e concentre pesado e especial enquanto a janela estiver ativa.</li></ol>
+<a href="https://mcocchampguides.com/titania" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tocha Humana Human Torch">
+<summary><span class="portrait bundled p-human-torch" aria-hidden="true">TH</span><span>Tocha Humana</span></summary>
+<div class="guide"><small>Human Torch</small>
+<ol>
+<li>Use médio–leve–médio para acumular Incinerações e mantenha a temperatura alta.</li>
+<li>Em luta decisiva, considere ativar a Chama Nova no pré-combate.</li></ol>
+<a href="https://mcocchampguides.com/human-torch" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tocha Humana (Victorious) Human Torch (Victorious)">
+<summary><span class="portrait bundled p-human-torch-victorious" aria-hidden="true">TH</span><span>Tocha Humana (Victorious)</span></summary>
+<div class="guide"><small>Human Torch (Victorious)</small>
+<ol>
+<li>Acerte golpes para acumular Ignição.</li>
+<li>Converta as cargas e ataque durante o estado Nova.</li></ol>
+<a href="https://mcocchampguides.com/human-torch-victorious" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Tremor Quake">
+<summary><span class="portrait bundled p-quake" aria-hidden="true">T</span><span>Tremor</span></summary>
+<div class="guide"><small>Quake</small>
+<ol>
+<li>Segure o pesado para carregar Réplicas.</li>
+<li>Contra golpes que admitem esquiva, solte após a esquiva automática, evite o golpe seguinte e volte a carregar.</li></ol>
+<a href="https://mcocchampguides.com/quake" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Vespa Wasp">
+<summary><span class="portrait bundled p-wasp" aria-hidden="true">V</span><span>Vespa</span></summary>
+<div class="guide"><small>Wasp</small>
+<ol>
+<li>Encadeie o pesado diretamente após os básicos.</li>
+<li>Use E1 para manter pressão ou E2 para Petrificar após construir o combo.</li></ol>
+<a href="https://mcocchampguides.com/wasp" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Void Void">
+<summary><span class="portrait bundled p-void" aria-hidden="true">V</span><span>Void</span></summary>
+<div class="guide">
+<ol>
+<li>Mantenha as penalidades de Presença no alvo.</li>
+<li>Em luta longa, espere o ciclo amadurecer antes de usar E3.</li></ol>
+<a href="https://mcocchampguides.com/void" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details>
+<details open data-name="Wave Wave">
+<summary><span class="portrait bundled p-wave" aria-hidden="true">W</span><span>Wave</span></summary>
+<div class="guide">
+<ol>
+<li>Interrompa ataques com o pesado para aplicar seu efeito de desgaste.</li>
+<li>Aproveite os acúmulos nos golpes seguintes.</li></ol>
+<a href="https://mcocchampguides.com/wave" target="_blank" rel="noopener">Guia completo (inglês) ↗</a></div>
+</details></div>
+<a href="#classes">← Voltar às classes</a>
+</section>
+<footer>Consulta de 08/12/2026 · Rotações gerais de ataque. Nós e imunidades podem mudar a sequência. 337 retratos acompanham o guia. Os retratos de Doutor Destino (Doomsday), Doutor Destino (Stellar Forged) e Senhor das Estrelas (Kitty Pryde) são online. Magik (Stellar Forged) aparece com iniciais. Fontes: 
+<a href="https://mcocchampguides.com/">MCOC Champ Guides</a> e 
+<a href="https://playcontestofchampions.com/">Kabam</a>.</footer></main>
+<script>
+const main = document.querySelector('main');
+const search = document.getElementById('q');
+const statusLine = document.getElementById('status');
+const sections = [...document.querySelectorAll('section[data-class]')];
+function normalize(value) {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('æ','ae').replace(/[^a-z0-9]/g,'');
+}
+function render() {
+  const hash = location.hash.slice(1);
+  const selected = sections.find(section => section.id === hash);
+  const needle = normalize(search.value);
+  main.classList.toggle('searching', Boolean(needle));
+  let total = 0;
+  for (const section of sections) {
+    let count = 0;
+    for (const card of section.querySelectorAll('details')) {
+      const match = (!selected || selected === section) && normalize(card.dataset.name).includes(needle);
+      card.hidden = !match;
+      if (match) count++;
+    }
+    section.hidden = count === 0;
+    section.querySelector('h2 small').textContent = count;
+    total += count;
+  }
+  statusLine.textContent = needle ? (total ? total + (total === 1 ? ' campeão encontrado' : ' campeões encontrados') : 'Nenhum campeão encontrado.') : '';
+  search.placeholder = selected ? 'Buscar nesta classe…' : 'Buscar campeão em português ou inglês…';
+}
+function resetView() {
+  search.value = '';
+  for (const card of document.querySelectorAll('details:not([open])')) card.open = true;
+  render();
+  window.scrollTo(0,0);
+}
+document.querySelector('.controls').hidden = false;
+document.querySelector('.back').addEventListener('click', resetView);
+window.addEventListener('hashchange', resetView);
+search.addEventListener('input', render);
+render();
+</script></html>
