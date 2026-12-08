@@ -5,7 +5,7 @@ Guia em português com 341 fichas organizadas nas seis classes. Escolha a classe
 ## Publicar pelo GitHub
 
 1. Extraia o ZIP.
-2. Crie um repositório público e envie os três arquivos extraídos para a raiz pelo menu **Add file → Upload files**. Confirme em **Commit changes**.
+2. Crie um repositório público e envie todos os arquivos extraídos para a raiz pelo menu **Add file → Upload files**. Confirme em **Commit changes**.
 3. Em **Settings → Pages**, selecione **Deploy from a branch**, branch **main**, pasta **/ (root)** e clique em **Save**. Se o repositório usar outro nome de branch, selecione a branch que recebeu os arquivos.
 4. Quando a publicação terminar, abra **Visit site** nessa mesma tela. Salve esse endereço no telefone. O endereço padrão de um projeto é https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/.
 5. Para testar no computador antes da publicação, abra index.html mantendo retratos.css na mesma pasta.
@@ -41,4 +41,8 @@ Guia de fã. Personagens e ilustrações pertencem aos respectivos titulares.
 
 ## Golpes e equipamentos
 
-Cada ficha traz a sequência de entrada, a relíquia indicada e os focos para ataque e defesa quando existe versão 7★. Edite os passos em execution e as recomendações em gear dentro da ficha. Os símbolos dos atributos são ilustrativos. O nome identifica a opção do jogo. As escolhas podem variar por confronto.
+Cada ficha traz a sequência de entrada, a relíquia indicada e os focos para ataque e defesa quando existe versão 7★. Edite os passos em execution e as recomendações em gear dentro da ficha. Os ícones dos focos são os do jogo, obtidos no MCOCHUB. As artes das relíquias de combate e das famílias de atributos vêm do MCOC Vault. Ambos estão incorporados no HTML. Os nomes descritivos das variantes foram traduzidos para português. O nome identifica a opção do jogo. As escolhas podem variar por confronto.
+
+## Abertura e atalho do celular
+
+O banner acompanha o HTML. Na raiz do site, mantenha também manifest.webmanifest e os três arquivos icone-mtc em PNG. No iPhone, abra o endereço publicado no Safari e use Compartilhar → Adicionar à Tela de Início. O atalho se chama Guia MTC. No Chrome para Android, use o menu do navegador para adicionar à tela inicial. A instalação de um atalho não garante navegação offline. Arte de abertura e retrato do Doutor Destino: tibianito/mcocpro-assets.
