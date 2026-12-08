@@ -1,6 +1,6 @@
 # Guia de rotações do MTC
 
-Guia em português com 341 fichas organizadas nas seis classes. Toque em um dos seis símbolos de classe para ver as fichas com retratos e rotações abertas. Toque no nome para recolher ou expandir uma ficha. O campo de busca aceita nomes em português e inglês. O guia contém 340 rotações e uma ficha pendente de confirmação (Magik Stellar-Forged).
+Guia em português com 341 fichas organizadas nas seis classes. Escolha a classe para ver a grade de miniaturas. Toque no retrato para abrir a rotação. Fechar retorna à grade. O campo de busca aceita nomes em português e inglês. O guia contém 340 rotações e uma ficha pendente de confirmação (Magik Stellar-Forged).
 
 ## Publicar pelo GitHub
 
@@ -38,3 +38,7 @@ Para adicionar ou substituir uma imagem, envie por exemplo fotos/meu-campeao.web
 - Documentação do GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 Guia de fã. Personagens e ilustrações pertencem aos respectivos titulares.
+
+## Golpes e equipamentos
+
+Cada ficha traz a sequência de entrada, a relíquia indicada e os focos para ataque e defesa quando existe versão 7★. Edite os passos em execution e as recomendações em gear dentro da ficha. Os símbolos dos atributos são ilustrativos. O nome identifica a opção do jogo. As escolhas podem variar por confronto.
