@@ -1,5 +1,5 @@
 
-const cacheName = 'guia-mtc-20261209a';
+const cacheName = 'guia-mtc-20261209b';
 const localFiles = ['./index.html', './retratos.css', './manifest.webmanifest', './icone-mtc-180.png', './icone-mtc-192.png', './icone-mtc-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(localFiles)).then(() => self.skipWaiting()));

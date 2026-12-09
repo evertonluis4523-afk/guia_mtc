@@ -3377,7 +3377,7 @@ function showVideo(champion) {
       box.append(help);
     };
   }
-  document.querySelector('#champ-rotation').append(detailBox('Vídeo · requer internet', box));
+  document.querySelector('#champ-rotation').prepend(box);
 }
 
 
@@ -3423,12 +3423,12 @@ document.getElementById('favorite').onclick = () => {
   updateFavoriteButton();
 };
 function detailBox(title, node) {
-  const details = document.createElement('details');
-  details.className = 'field-box';
-  const summary = document.createElement('summary');
-  summary.textContent = title;
-  details.append(summary, node);
-  return details;
+  const section = document.createElement('section');
+  section.className = 'field-box';
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  section.append(heading, node);
+  return section;
 }
 function arrangeChampion() {
   const target = document.getElementById('champ-rotation');
